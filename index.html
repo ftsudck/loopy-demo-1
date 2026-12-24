@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0a0a0b">
+  <meta name="theme-color" content="#0a0a0a">
   <title>loopy. — The next frontier is human.</title>
   <meta name="description" content="loopy is building a new way to develop human capability in the age of AI through interactive learning, experimentation and practical problem-solving.">
   <link rel="canonical" href="https://www.loopy.school/">
@@ -18,8 +18,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/loop.png" type="image/png">
   <link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=frontier-3">
-  <script defer src="main.js?v=frontier-3"></script>
+  <link rel="stylesheet" href="styles.css?v=frontier-5">
+  <script defer src="main.js?v=frontier-5"></script>
+  <script defer src="lessons.js?v=frontier-5"></script>
+  <script defer src="motion.js?v=frontier-5"></script>
   <script defer src="waitlist.js?v=frontier-3"></script>
 </head>
 <body>
@@ -31,7 +33,7 @@
         <a href="#vision">Vision</a>
         <a href="#experience">Experience</a>
       </nav>
-      <a class="btn btn-line nav-cta" href="#early-access">Early access <span aria-hidden="true">↗</span></a>
+      <a class="btn btn-line nav-cta" href="#early-access">Early access <span aria-hidden="true">↓</span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu" hidden>
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
       </button>
@@ -48,17 +50,17 @@
         <h1 id="hero-title">The next frontier<br>is human.</h1>
         <p class="lead">AI is changing what machines can do. We're changing what humans are capable of.</p>
         <a class="btn btn-lime" href="#experience">Experience loopy <span aria-hidden="true">↓</span></a>
-        <div class="orbital" data-motion role="img" aria-label="Overlapping orbits representing human potential">
+        <div class="orbital" role="img" aria-label="Overlapping orbits representing human potential">
           <svg aria-hidden="true" viewBox="0 0 800 358" xmlns="http://www.w3.org/2000/svg" fill="none">
             <defs>
               <radialGradient id="node-glow">
-                <stop stop-color="#d9ff00" stop-opacity=".38"/>
+                <stop stop-color="#d9ff00" stop-opacity=".22"/>
                 <stop offset="1" stop-color="#d9ff00" stop-opacity="0"/>
               </radialGradient>
             </defs>
             <g transform="translate(0 51) scale(1 .7)">
               <g class="orbit-field" stroke-width=".92">
-                <ellipse cx="379.9" cy="174.0" rx="49.0" ry="25.0" transform="rotate(-63.0 379.9 174.0)" stroke="#a4b443" opacity="0.42"/>
+                <ellipse cx="379.9" cy="174.0" rx="49.0" ry="25.0" transform="rotate(-63.0 379.9 174.0)" stroke="#a7a56d" opacity="0.42"/>
                 <ellipse cx="381.2" cy="179.6" rx="59.1" ry="29.3" transform="rotate(-55.3 381.2 179.6)" stroke="#c2c6c4" opacity="0.27"/>
                 <ellipse cx="381.6" cy="185.0" rx="68.8" ry="33.5" transform="rotate(-47.6 381.6 185.0)" stroke="#c2c6c4" opacity="0.29"/>
                 <ellipse cx="381.0" cy="190.0" rx="77.8" ry="37.2" transform="rotate(-40.1 381.0 190.0)" stroke="#c2c6c4" opacity="0.28"/>
@@ -66,7 +68,7 @@
                 <ellipse cx="377.0" cy="197.5" rx="92.6" ry="43.0" transform="rotate(-25.4 377.0 197.5)" stroke="#c2c6c4" opacity="0.24"/>
                 <ellipse cx="373.6" cy="199.8" rx="98.2" ry="44.8" transform="rotate(-18.4 373.6 199.8)" stroke="#c2c6c4" opacity="0.22"/>
                 <ellipse cx="369.6" cy="201.0" rx="102.8" ry="46.0" transform="rotate(-11.7 369.6 201.0)" stroke="#c2c6c4" opacity="0.21"/>
-                <ellipse cx="364.9" cy="201.0" rx="106.4" ry="46.5" transform="rotate(-5.2 364.9 201.0)" stroke="#a4b443" opacity="0.42"/>
+                <ellipse cx="364.9" cy="201.0" rx="106.4" ry="46.5" transform="rotate(-5.2 364.9 201.0)" stroke="#a7a56d" opacity="0.42"/>
                 <ellipse cx="359.7" cy="199.9" rx="109.5" ry="46.6" transform="rotate(1.0 359.7 199.9)" stroke="#c2c6c4" opacity="0.26"/>
                 <ellipse cx="354.1" cy="197.7" rx="112.5" ry="46.3" transform="rotate(6.9 354.1 197.7)" stroke="#c2c6c4" opacity="0.30"/>
                 <ellipse cx="348.4" cy="194.6" rx="115.6" ry="45.9" transform="rotate(12.5 348.4 194.6)" stroke="#c2c6c4" opacity="0.32"/>
@@ -75,7 +77,7 @@
                 <ellipse cx="332.1" cy="181.2" rx="129.4" ry="46.2" transform="rotate(27.6 332.1 181.2)" stroke="#c2c6c4" opacity="0.29"/>
                 <ellipse cx="327.6" cy="176.2" rx="136.2" ry="47.2" transform="rotate(32.2 327.6 176.2)" stroke="#c2c6c4" opacity="0.27"/>
                 <ellipse cx="323.7" cy="171.2" rx="144.2" ry="49.0" transform="rotate(36.6 323.7 171.2)" stroke="#c2c6c4" opacity="0.26"/>
-                <ellipse cx="320.8" cy="166.5" rx="153.2" ry="51.5" transform="rotate(40.8 320.8 166.5)" stroke="#a4b443" opacity="0.42"/>
+                <ellipse cx="320.8" cy="166.5" rx="153.2" ry="51.5" transform="rotate(40.8 320.8 166.5)" stroke="#a7a56d" opacity="0.42"/>
                 <ellipse cx="318.9" cy="162.3" rx="162.9" ry="54.6" transform="rotate(44.9 318.9 162.3)" stroke="#c2c6c4" opacity="0.29"/>
                 <ellipse cx="318.1" cy="158.8" rx="173.0" ry="58.3" transform="rotate(49.0 318.1 158.8)" stroke="#c2c6c4" opacity="0.32"/>
                 <ellipse cx="318.6" cy="156.1" rx="183.1" ry="62.4" transform="rotate(53.1 318.6 156.1)" stroke="#c2c6c4" opacity="0.36"/>
@@ -83,7 +85,7 @@
                 <ellipse cx="323.4" cy="153.4" rx="201.8" ry="71.1" transform="rotate(61.4 323.4 153.4)" stroke="#c2c6c4" opacity="0.37"/>
                 <ellipse cx="327.9" cy="153.5" rx="209.8" ry="75.3" transform="rotate(65.8 327.9 153.5)" stroke="#c2c6c4" opacity="0.35"/>
                 <ellipse cx="333.6" cy="154.5" rx="216.6" ry="79.1" transform="rotate(70.4 333.6 154.5)" stroke="#c2c6c4" opacity="0.32"/>
-                <ellipse cx="340.6" cy="156.3" rx="222.2" ry="82.3" transform="rotate(75.2 340.6 156.3)" stroke="#a4b443" opacity="0.42"/>
+                <ellipse cx="340.6" cy="156.3" rx="222.2" ry="82.3" transform="rotate(75.2 340.6 156.3)" stroke="#a7a56d" opacity="0.42"/>
                 <ellipse cx="348.7" cy="158.8" rx="226.8" ry="84.9" transform="rotate(80.2 348.7 158.8)" stroke="#c2c6c4" opacity="0.30"/>
                 <ellipse cx="357.9" cy="161.8" rx="230.4" ry="86.9" transform="rotate(85.5 357.9 161.8)" stroke="#c2c6c4" opacity="0.32"/>
                 <ellipse cx="368.1" cy="165.2" rx="233.5" ry="88.1" transform="rotate(91.1 368.1 165.2)" stroke="#c2c6c4" opacity="0.35"/>
@@ -91,7 +93,7 @@
                 <ellipse cx="390.5" cy="172.2" rx="239.6" ry="88.8" transform="rotate(103.2 390.5 172.2)" stroke="#c2c6c4" opacity="0.41"/>
                 <ellipse cx="402.4" cy="175.5" rx="243.2" ry="88.6" transform="rotate(109.7 402.4 175.5)" stroke="#c2c6c4" opacity="0.41"/>
                 <ellipse cx="414.6" cy="178.4" rx="247.8" ry="88.2" transform="rotate(116.4 414.6 178.4)" stroke="#c2c6c4" opacity="0.40"/>
-                <ellipse cx="426.8" cy="180.8" rx="253.4" ry="87.9" transform="rotate(123.4 426.8 180.8)" stroke="#a4b443" opacity="0.42"/>
+                <ellipse cx="426.8" cy="180.8" rx="253.4" ry="87.9" transform="rotate(123.4 426.8 180.8)" stroke="#a7a56d" opacity="0.42"/>
                 <ellipse cx="438.8" cy="182.6" rx="260.2" ry="87.9" transform="rotate(130.7 438.8 182.6)" stroke="#c2c6c4" opacity="0.35"/>
                 <ellipse cx="450.5" cy="183.8" rx="268.2" ry="88.3" transform="rotate(138.1 450.5 183.8)" stroke="#c2c6c4" opacity="0.34"/>
                 <ellipse cx="461.7" cy="184.3" rx="277.2" ry="89.3" transform="rotate(145.6 461.7 184.3)" stroke="#c2c6c4" opacity="0.35"/>
@@ -106,42 +108,317 @@
       </div>
     </section>
 
-    <section class="section shift" id="shift" aria-label="The shift">
+
+    <section class="section shift" id="shift" aria-labelledby="shift-title">
       <div class="wrap">
-        <div class="shift-lines">
-          <p>The internet democratized information.</p>
-          <p>AI is democratizing intelligence.</p>
-          <p>The next frontier is <em>capability.</em></p>
+        <h2 id="shift-title" class="sr-only">What is changing?</h2>
+        <div class="shift-steps">
+          <p class="shift-step"><span>The internet democratized information.</span></p>
+          <p class="shift-step"><span>AI is democratizing intelligence.</span></p>
+          <p class="shift-step shift-final"><span>The next frontier is <em>capability.</em></span></p>
+        </div>
+        <p class="shift-summary">When everyone has access to intelligence, what matters is what people can do with it.</p>
+      </div>
+    </section>
+
+    <section class="section gap" id="experience" aria-labelledby="gap-title">
+      <div class="wrap">
+        <div class="section-head gap-head">
+          <h2 id="gap-title">Having the answer isn't the same as understanding the problem.</h2>
+          <p class="lead">AI can generate solutions in seconds. Understanding them, evaluating them and adapting them to new situations still requires human judgment.</p>
+        </div>
+        <div class="bill-lab" id="bill-lab">
+          <div class="bill-controls">
+            <div><h3>Split a ₹900 bill</h3><p>Change the group size to test the same calculation.</p></div>
+            <fieldset class="bill-inputs" disabled>
+              <legend class="sr-only">Number of people</legend>
+              <div class="stepper" role="group" aria-label="Number of people">
+                <button type="button" id="bill-fewer" aria-label="Remove a person">−</button>
+                <output id="bill-people">3</output>
+                <button type="button" id="bill-more" aria-label="Add a person">+</button>
+              </div>
+              <button type="button" class="text-button" id="bill-empty">Try an empty group <span aria-hidden="true">↗</span></button>
+            </fieldset>
+          </div>
+          <div class="bill-results">
+            <article class="bill-panel bill-original">
+              <h3>Getting an answer</h3>
+              <output class="bill-result" aria-live="off" id="bill-basic">₹300 per person</output>
+              <p id="bill-basic-detail">The total divided by the number of people.</p>
+            </article>
+            <article class="bill-panel bill-reasoning light">
+              <h3>Understanding the answer</h3>
+              <output class="bill-result" aria-live="off" id="bill-reasoned">₹300 per person</output>
+              <p id="bill-reasoned-detail">Both approaches give the same result for three people.</p>
+              <fieldset id="bill-choices" hidden>
+                <legend>What should the app do with an empty group?</legend>
+                <label><input type="radio" name="bill-rule" value="divide"> Continue dividing</label>
+                <label><input type="radio" name="bill-rule" value="guard"> Explain that the group is empty</label>
+                <label><input type="radio" name="bill-rule" value="zero"> Show ₹0 without explaining why</label>
+              </fieldset>
+            </article>
+          </div>
+          <details class="bill-code">
+            <summary>See the calculation</summary>
+            <pre><code id="bill-code">share = total / people</code></pre>
+          </details>
+          <p id="bill-live" class="sr-only" role="status"></p>
+          <noscript><p class="demo-note">With zero people, division has no valid result. An input check can explain the empty group before calculating a share. Enable JavaScript to try both approaches.</p></noscript>
+        </div>
+        <p class="gap-conclusion">The original task was completed. The changed problem revealed what still needed to be understood. <span>That difference is what loopy is designed to help people practice.</span></p>
+      </div>
+    </section>
+
+    <section class="section light matters" id="why" aria-labelledby="why-title">
+      <div class="wrap why-grid">
+        <div>
+          <h2 id="why-title">The world is changing faster than the way we learn.</h2>
+          <p class="lead">AI is changing how people write software, solve problems, make decisions and create new things. As those tools become easier to access, people need more chances to practice using them thoughtfully.</p>
+          <p class="origin-note">Built in India. For a world in transition.</p>
+        </div>
+        <figure class="network-art" aria-label="Independent points become a connected system">
+          <svg viewBox="0 0 616 358" role="img" aria-labelledby="why-art-title">
+            <title id="why-art-title">Independent points become a connected system</title>
+            <g class="why-nodes">
+              <circle cx="48" cy="137" r="2.4"/><circle cx="74" cy="82" r="3.2"/><circle cx="79" cy="185" r="3"/><circle cx="111" cy="224" r="2"/><circle cx="142" cy="273" r="4"/>
+              <circle cx="200" cy="177" r="6"/><circle cx="258" cy="81" r="4"/><circle cx="277" cy="258" r="4"/><circle cx="319" cy="157" r="7"/>
+              <circle cx="379" cy="49" r="4"/><circle cx="373" cy="299" r="4"/><circle cx="415" cy="212" r="6"/><circle cx="447" cy="105" r="7"/>
+              <circle cx="488" cy="297" r="4"/><circle cx="522" cy="44" r="3"/><circle cx="538" cy="176" r="6"/><circle cx="581" cy="246" r="3"/><circle cx="583" cy="113" r="3"/>
+            </g>
+            <g class="why-core"><circle cx="319" cy="157" r="2.8"/><circle cx="447" cy="105" r="2.8"/><circle cx="538" cy="176" r="2.8"/></g>
+          </svg>
+          <div class="network-links" aria-hidden="true"><svg viewBox="0 0 616 358">
+            <g class="why-lines" fill="none">
+              <path d="M74 82L200 177 142 273M79 185l121-8 58-96m-58 96 77 81m-23-66 65-35 60-108m-60 108 96 55m-96-55 128-52m-128 52 54 142m-11-142 85-52 75-61m-75 61 91 71m-91-71-32 107m-24 87 24-87 73 85m-73-85 123-36m-50 121 50-121 43 70m-43-70 45-63m-133-8 39-61"/>
+              <path class="why-accent" d="M200 177l119-20 128-52 91 71-123 36-96-55 54 142m74-194-32 107 73 85"/>
+            </g>
+          </svg></div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section introduction" id="learn" aria-labelledby="learn-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="learn-title">Learn to build in a world that never stops changing.</h2>
+          <p class="lead">We're building loopy as an interactive learning environment. Work on real projects, solve problems as the requirements change, and learn to think independently alongside AI.</p>
+        </div>
+        <div class="learning-workspace">
+          <div class="workspace-steps">
+            <p class="small-label">Illustrative project path</p>
+            <ol>
+              <li>Learn a concept</li><li>Apply it to a real project</li><li>Encounter a problem</li><li>Test and improve the solution</li><li>Explain what you learned</li><li>Apply it in the next challenge</li>
+            </ol>
+          </div>
+          <article class="workspace-content">
+            <div class="workspace-heading"><span>Current project</span><span>Application behavior</span></div>
+            <h3>Build a food-ordering app.</h3>
+            <p>Start with a cart that totals an order. Then test how it behaves when availability changes after the customer has added an item.</p>
+            <div class="workspace-objectives">
+              <div><span>Concept</span><strong>Working with changing state</strong></div>
+              <div><span>Test</span><strong>An item goes out of stock</strong></div>
+            </div>
+            <div class="loop-note"><img src="assets/loop.png" width="36" height="36" alt="Loop"><p>Ask AI why the total changes, then test the explanation by changing an item in the cart.</p></div>
+            <a class="text-link" href="#project">Try the project challenge <span aria-hidden="true">↘</span></a>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="section experience" id="experience" aria-labelledby="experience-title">
-      <div class="wrap feature-grid">
-        <div class="section-copy">
-          <h2 id="experience-title">Don't just learn it. <span>Experience it.<br>Change it.</span></h2>
-          <p class="lead">Understand how things work by interacting with them. Experiment, make decisions, observe the consequences and adapt when the problem changes.</p>
-          <p class="experience-invite">Try adjusting traffic or adding a server. <span aria-hidden="true">↘</span></p>
+    <section class="section project light" id="project" aria-labelledby="project-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="project-title">What happens when the problem changes?</h2>
+          <p class="lead">Try a real-world challenge and see why understanding matters when the requirements evolve.</p>
         </div>
-        <form id="systems" class="systems panel" aria-labelledby="systems-title" data-motion data-state="steady">
+        <div class="project-workbench" id="cart-demo">
+          <div class="cart">
+            <div class="cart-head"><div><p class="small-label">Food-ordering application</p><h3>Your cart</h3></div><span class="sample-label">Simulated checkout</span></div>
+            <ul class="cart-items" id="cart-items">
+              <li data-item="pizza">
+                <div class="cart-item"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M7 32 19 6c6 1 12 5 15 11L7 32Z M16 11c6 1 10 4 13 9"/><circle cx="19" cy="18" r="2"/><circle cx="15" cy="25" r="1.5"/></svg><div><strong>Margherita pizza</strong><span>₹299 each</span><p class="item-status" hidden>Unavailable</p></div></div>
+                <div class="stepper cart-qty" role="group" aria-label="Margherita pizza quantity"><button type="button" data-quantity="-1" aria-label="Remove one Margherita pizza" disabled>−</button><output>1</output><button type="button" data-quantity="1" aria-label="Add one Margherita pizza" disabled>+</button></div>
+              </li>
+              <li data-item="bread">
+                <div class="cart-item"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M10 32c-4-2-4-6-1-9L23 8c6-5 13 1 10 7L19 30c-3 3-6 4-9 2Z M16 19l6 4m-2-9 6 4m-2-9 6 4"/></svg><div><strong>Garlic bread</strong><span>₹149 each</span><p class="item-status" hidden>Unavailable</p></div></div>
+                <div class="stepper cart-qty" role="group" aria-label="Garlic bread quantity"><button type="button" data-quantity="-1" aria-label="Remove one garlic bread" disabled>−</button><output>1</output><button type="button" data-quantity="1" aria-label="Add one garlic bread" disabled>+</button></div>
+              </li>
+              <li data-item="coffee">
+                <div class="cart-item"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M11 13h18l-3 21H14l-3-21Zm-2 0h22m-5 11H14m7-11 4-8h6m-19 5h16"/></svg><div><strong>Cold coffee</strong><span>₹129 each</span><p class="item-status" hidden>Unavailable</p></div></div>
+                <div class="stepper cart-qty" role="group" aria-label="Cold coffee quantity"><button type="button" data-quantity="-1" aria-label="Remove one cold coffee" disabled>−</button><output>1</output><button type="button" data-quantity="1" aria-label="Add one cold coffee" disabled>+</button></div>
+              </li>
+            </ul>
+            <div class="cart-total"><span id="cart-total-label">Order total</span><output id="cart-total">₹577</output></div>
+            <div class="cart-bottom">
+              <button type="button" class="button button-dark" id="test-checkout" disabled>Test checkout <span aria-hidden="true">→</span></button>
+              <p id="checkout-result" role="status"></p>
+            </div>
+          </div>
+          <div class="project-panel">
+            <div class="project-progress" aria-label="Challenge progression"><span data-project-step="0" aria-current="step">Build</span><span data-project-step="1">Adapt</span><span data-project-step="2">Verify</span></div>
+            <div id="project-build">
+              <h3>Start with the working cart.</h3>
+              <p>Change a quantity or test checkout. Then find out what happens when availability changes.</p>
+              <button type="button" id="change-requirement" class="button button-line" disabled>Change the requirement <span aria-hidden="true">→</span></button>
+            </div>
+            <div id="project-adapt" hidden>
+              <h3>Garlic bread is unavailable.</h3>
+              <p>The customer already added it to the cart. How should the application respond?</p>
+              <fieldset id="cart-decisions">
+                <legend class="sr-only">Choose how to handle an unavailable item</legend>
+                <label><input type="radio" name="cart-decision" value="cancel"> Cancel the entire order</label>
+                <label><input type="radio" name="cart-decision" value="adapt"> Notify the customer and ask before removing the item</label>
+                <label><input type="radio" name="cart-decision" value="ignore"> Continue processing the order as it is</label>
+              </fieldset>
+              <button type="button" class="button button-lime" id="confirm-cart" hidden>Confirm removal and recalculate</button>
+            </div>
+            <div id="project-verify" hidden>
+              <h3>Test the adapted cart.</h3>
+              <p>Change a quantity, change availability or test checkout again. Restoring availability lets you add the item again.</p>
+              <div class="stock-controls" aria-label="Test item availability">
+                <button type="button" data-stock="pizza" aria-pressed="false">Margherita pizza</button>
+                <button type="button" data-stock="bread" aria-pressed="true">Garlic bread</button>
+                <button type="button" data-stock="coffee" aria-pressed="false">Cold coffee</button>
+              </div>
+              <details class="project-reflection">
+                <summary>Why recalculate before checkout?</summary>
+                <p>The earlier total included an item the kitchen could no longer provide. Recalculating from current quantities and stock keeps the amount due consistent with what can be ordered.</p>
+              </details>
+            </div>
+            <p id="project-feedback" class="project-feedback" role="status"></p>
+            <div class="project-tools">
+              <details><summary>Guided hint from Loop</summary><div class="loop-note"><img src="assets/loop.png" width="34" height="34" alt=""><p>Try preserving the items that are still available. Check what the customer sees before confirming the new total.</p></div></details>
+              <button type="button" id="reset-cart" class="text-button" disabled>Reset example</button>
+            </div>
+            <noscript><p>Enable JavaScript to test the cart. With one of each item, removing garlic bread changes the order from ₹577 to ₹428.</p></noscript>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section secondary" id="subjects" aria-labelledby="lessons-title">
+      <div class="wrap" id="lessons">
+        <div class="section-head">
+          <h2 id="lessons-title">Build something. Then build something better.</h2>
+          <p class="lead">Start with programming and technical foundations. Apply a concept, debug a failure, then use what you learned on a more demanding project.</p>
+        </div>
+        <ol class="learning-progression"><li>Understand a concept</li><li>Build a working solution</li><li>Debug a failure</li><li>Handle a new requirement</li></ol>
+        <p class="demo-note">These four interactive examples illustrate loopy's approach. Future learning paths extend into AI and software engineering.</p>
+
+        <details class="lesson-disclosure">
+          <summary>Explore the example lessons</summary>
+        <div class="ask" id="ask" aria-label="Three sample loopy lessons">
+          <div class="ask-pick">
+            <span id="pickLabel" class="sr-only">Sample lessons</span>
+            <div role="tablist" aria-labelledby="pickLabel">
+              <button role="tab" id="pick-money" aria-controls="scene-money" aria-selected="true" data-scene="money">Compound interest</button>
+              <button role="tab" id="pick-circuit" aria-controls="scene-circuit" aria-selected="false" tabindex="-1" data-scene="circuit">Circuits</button>
+              <button role="tab" id="pick-code" aria-controls="scene-code" aria-selected="false" tabindex="-1" data-scene="code">Python</button>
+            </div>
+          </div>
+          <div class="ask-bar">
+            <p id="askQ">Why does money grow faster the longer I leave it invested?</p>
+          </div>
+
+          <div class="lesson-stage">
+            <div class="scene" id="scene-money" role="tabpanel" aria-labelledby="pick-money">
+              <div class="chart-box">
+                <div class="chart" id="chart" aria-hidden="true"></div>
+                <noscript><p>Compound interest adds interest to the original amount and to the interest already earned.</p></noscript>
+                <p class="legend"><span><i class="sw sw-white"></i>Your money plus simple interest</span><span><i class="sw sw-accent"></i>Interest earned on interest</span></p>
+              </div>
+              <div class="controls">
+                <label for="rate">Interest rate <output id="rateOut">8%</output></label>
+                <input type="range" id="rate" min="2" max="15" step="1" value="8">
+                <label for="years">Years invested <output id="yearsOut">20</output></label>
+                <input type="range" id="years" min="5" max="30" step="1" value="20">
+                <p class="readout" id="moneyRead" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="scene" id="scene-circuit" role="tabpanel" aria-labelledby="pick-circuit" hidden>
+              <div class="chart-box">
+                <svg viewBox="0 0 420 230" class="circuit" aria-hidden="true">
+                  <path id="wire" d="M90 44H330a20 20 0 0 1 20 20V166a20 20 0 0 1-20 20H90a20 20 0 0 1-20-20V64a20 20 0 0 1 20-20Z" fill="none" stroke="var(--silver)" stroke-width="3"/>
+                  <rect x="56" y="96" width="28" height="38" fill="var(--panel)"/>
+                  <path d="M52 104h36M60 126h20" stroke="var(--silver)" stroke-width="4" stroke-linecap="round"/>
+                  <rect x="336" y="84" width="28" height="62" fill="var(--panel)"/>
+                  <path d="M350 84l-9 8 18 9-18 9 18 9-18 9 9 9" fill="none" stroke="var(--stone)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+                  <text x="100" y="121">battery</text>
+                  <text x="328" y="121" text-anchor="end">resistor</text>
+                  <g id="charges"></g>
+                </svg>
+              </div>
+              <div class="controls">
+                <label for="volts">Voltage <output id="voltsOut">6 V</output></label>
+                <input type="range" id="volts" min="1" max="12" step="1" value="6">
+                <label for="ohms">Resistance <output id="ohmsOut">3 Ω</output></label>
+                <input type="range" id="ohms" min="1" max="12" step="1" value="3">
+                <p class="readout" id="circuitRead" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="scene scene-code" id="scene-code" role="tabpanel" aria-labelledby="pick-code" hidden>
+              <div class="editor">
+                <div class="gutter" id="gutter" aria-hidden="true">1</div>
+                <div class="code-surface">
+                  <textarea id="code" maxlength="12000" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Lesson code. You can edit it." readonly></textarea>
+                </div>
+              </div>
+              <div class="out" aria-live="polite">
+                <p class="out-label">Output</p>
+                <pre id="out" class="idle">Waiting for the first run.</pre>
+                <div class="loop-says" id="loopSays" hidden>
+                  <img src="assets/loop.png" width="32" height="32" alt="Loop" loading="lazy">
+                  <p id="loopText"></p>
+                </div>
+                <div class="code-actions">
+                  <button class="btn btn-line btn-sm" id="run" disabled>Run</button>
+                  <button class="btn btn-line btn-sm" id="reset" disabled>Reset</button>
+                  <button class="chip" id="breakBtn" data-line="people = 0" disabled>Try people = 0</button>
+                  <button class="chip chip-fix" id="fixBtn" disabled>Add a check</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <ol class="ask-steps" id="askSteps" aria-label="The explanation, step by step"></ol>
+          <p class="ask-foot">These lessons are prepared examples of the kind of learning loopy is building.</p>
+        </div>
+        </details>
+        <details class="lesson-disclosure">
+          <summary>Try the systems challenge</summary>
+        <form id="systems" class="systems panel" aria-labelledby="systems-title" data-state="steady">
           <div class="panel-heading">
             <h3 id="systems-title">Systems under pressure</h3>
             <span>Illustrative simulation</span>
           </div>
           <div class="network">
             <svg class="network-diagram" viewBox="0 0 540 174" aria-hidden="true" fill="none">
-              <path class="net-wire" d="M43 87H239M294 87H325Q344 87 358 71L386 41Q398 28 416 28H473M294 87H473M294 87H325Q344 87 358 103L386 133Q398 146 416 146H473"/>
-              <path class="net-flow" d="M45 87H237"/>
-              <path data-server-line="1" class="net-flow" d="M296 87H325Q344 87 358 71L386 41Q398 28 416 28H473"/>
-              <path data-server-line="2" data-offline class="net-flow" d="M296 87H473"/>
-              <path data-server-line="3" data-offline class="net-flow" d="M296 87H325Q344 87 358 103L386 133Q398 146 416 146H473"/>
-              <circle class="net-device" cx="37" cy="87" r="12"/>
-              <circle class="net-light" cx="37" cy="87" r="3"/>
-              <rect class="net-device" x="239" y="59" width="55" height="56" rx="10"/>
-              <path class="net-glyph" d="M251 87h11m0 0 13-11m-13 11 13 11m-13-11h18"/>
-              <g class="net-server" data-server="1"><rect class="net-device" x="473" y="10" width="52" height="36" rx="6"/><circle class="net-light" cx="486" cy="28" r="2.8"/><path class="net-glyph" d="M497 28h16"/></g>
-              <g class="net-server" data-server="2" data-offline><rect class="net-device" x="473" y="69" width="52" height="36" rx="6"/><circle class="net-light" cx="486" cy="87" r="2.8"/><path class="net-glyph" d="M497 87h16"/></g>
-              <g class="net-server" data-server="3" data-offline><rect class="net-device" x="473" y="128" width="52" height="36" rx="6"/><circle class="net-light" cx="486" cy="146" r="2.8"/><path class="net-glyph" d="M497 146h16"/></g>
+              <path class="net-wire" data-request-route d="M49 87H239"/>
+              <path class="net-wire" data-request-route data-server-line="1" d="M294 87H325Q344 87 358 71L386 41Q398 28 416 28H473"/>
+              <path class="net-wire" data-request-route data-server-line="2" data-offline d="M294 87H473"/>
+              <path class="net-wire" data-request-route data-server-line="3" data-offline d="M294 87H325Q344 87 358 103L386 133Q398 146 416 146H473"/>
+              <g id="request-dots"></g>
+              <circle class="net-device" cx="37" cy="87" r="13"/>
+              <circle class="net-source" cx="37" cy="87" r="3.4"/>
+              <rect class="net-device net-router" x="239" y="60" width="55" height="54" rx="7"/>
+              <path class="net-glyph" d="M249 87h11m0 0 13-11m-13 11 13 11m-13-11h20"/>
+              <path class="net-port" d="M276 76h3m4 11h2m-9 11h3"/>
+              <g class="net-server" data-server="1">
+                <rect class="net-device" x="473" y="12" width="52" height="32" rx="4"/>
+                <path class="net-glyph" d="M497 25h17m-17 6h12"/>
+                <circle class="net-light" cx="486" cy="28" r="2.8"/>
+              </g>
+              <g class="net-server" data-server="2" data-offline>
+                <rect class="net-device" x="473" y="71" width="52" height="32" rx="4"/>
+                <path class="net-glyph" d="M497 84h17m-17 6h12"/>
+                <circle class="net-light" cx="486" cy="87" r="2.8"/>
+              </g>
+              <g class="net-server" data-server="3" data-offline>
+                <rect class="net-device" x="473" y="130" width="52" height="32" rx="4"/>
+                <path class="net-glyph" d="M497 143h17m-17 6h12"/>
+                <circle class="net-light" cx="486" cy="146" r="2.8"/>
+              </g>
             </svg>
             <div class="network-key"><span>Requests</span><span>Load balancer</span><span>Servers</span></div>
           </div>
@@ -174,212 +451,87 @@
             <p>What could you adjust to bring response time back down?</p>
           </div>
           <div class="system-actions">
-            <button type="button" id="challenge" class="btn btn-line btn-sm" disabled>Test a traffic spike <span aria-hidden="true">↗</span></button>
+            <button type="button" id="challenge" class="btn btn-line btn-sm" disabled>Test a traffic spike <span aria-hidden="true">→</span></button>
             <button type="reset" id="system-reset" class="text-button" disabled>Reset</button>
           </div>
           <noscript><p class="panel-note">Enable JavaScript to change this system. When incoming requests exceed capacity, response time rises.</p></noscript>
         </form>
-      </div>
-    </section>
+        </details>
 
-    <section class="section lessons" id="lessons" aria-labelledby="lessons-title">
-      <div class="wrap feature-grid">
-        <div class="section-copy">
-          <h2 id="lessons-title">Learning should respond to you.</h2>
-          <p class="lead">Change a variable and see what follows. Then try a different approach.</p>
-        </div>
-        <div class="ask" id="ask" aria-label="Three sample loopy lessons">
-          <div class="ask-pick">
-            <span id="pickLabel" class="sr-only">Sample lessons</span>
-            <div role="tablist" aria-labelledby="pickLabel">
-              <button role="tab" id="pick-money" aria-controls="scene-money" aria-selected="true" data-scene="money">Compound interest</button>
-              <button role="tab" id="pick-circuit" aria-controls="scene-circuit" aria-selected="false" tabindex="-1" data-scene="circuit">Circuits</button>
-              <button role="tab" id="pick-code" aria-controls="scene-code" aria-selected="false" tabindex="-1" data-scene="code">Python</button>
-            </div>
-          </div>
-          <div class="ask-bar">
-            <p id="askQ">Why does money grow faster the longer I leave it invested?</p>
-          </div>
-
-          <div class="scene" id="scene-money" role="tabpanel" aria-labelledby="pick-money">
-            <div class="chart-box">
-              <div class="chart" id="chart" aria-hidden="true"></div>
-              <noscript><p>Compound interest adds interest to the original amount and to the interest already earned.</p></noscript>
-              <p class="legend"><span><i class="sw sw-white"></i>Your money plus simple interest</span><span><i class="sw sw-lime"></i>Interest earned on interest</span></p>
-            </div>
-            <div class="controls">
-              <label for="rate">Interest rate <output id="rateOut">8%</output></label>
-              <input type="range" id="rate" min="2" max="15" step="1" value="8">
-              <label for="years">Years invested <output id="yearsOut">20</output></label>
-              <input type="range" id="years" min="5" max="30" step="1" value="20">
-              <p class="readout" id="moneyRead" aria-live="polite"></p>
-            </div>
-          </div>
-
-          <div class="scene" id="scene-circuit" role="tabpanel" aria-labelledby="pick-circuit" hidden>
-            <div class="chart-box">
-              <svg viewBox="0 0 420 230" class="circuit" aria-hidden="true">
-                <path id="wire" d="M90 44H330a20 20 0 0 1 20 20V166a20 20 0 0 1-20 20H90a20 20 0 0 1-20-20V64a20 20 0 0 1 20-20Z" fill="none" stroke="var(--muted)" stroke-width="3"/>
-                <rect x="56" y="96" width="28" height="38" fill="var(--panel)"/>
-                <path d="M52 104h36M60 126h20" stroke="var(--muted)" stroke-width="4" stroke-linecap="round"/>
-                <rect x="336" y="84" width="28" height="62" fill="var(--panel)"/>
-                <path d="M350 84l-9 8 18 9-18 9 18 9-18 9 9 9" fill="none" stroke="var(--amber)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-                <text x="100" y="121">battery</text>
-                <text x="328" y="121" text-anchor="end">resistor</text>
-                <g id="charges"></g>
-              </svg>
-            </div>
-            <div class="controls">
-              <label for="volts">Voltage <output id="voltsOut">6 V</output></label>
-              <input type="range" id="volts" min="1" max="12" step="1" value="6">
-              <label for="ohms">Resistance <output id="ohmsOut">3 Ω</output></label>
-              <input type="range" id="ohms" min="1" max="12" step="1" value="3">
-              <p class="readout" id="circuitRead" aria-live="polite"></p>
-            </div>
-          </div>
-
-          <div class="scene scene-code" id="scene-code" role="tabpanel" aria-labelledby="pick-code" hidden>
-            <div class="editor">
-              <div class="gutter" id="gutter" aria-hidden="true">1</div>
-              <textarea id="code" maxlength="12000" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Lesson code. You can edit it." readonly></textarea>
-            </div>
-            <div class="out" aria-live="polite">
-              <p class="out-label">Output</p>
-              <pre id="out" class="idle">Waiting for the first run.</pre>
-              <div class="loop-says" id="loopSays" hidden>
-                <img src="assets/loop.png" width="32" height="32" alt="Loop" loading="lazy">
-                <p id="loopText"></p>
-              </div>
-              <div class="code-actions">
-                <button class="btn btn-line btn-sm" id="run" disabled>Run</button>
-                <button class="btn btn-line btn-sm" id="reset" disabled>Reset</button>
-                <button class="chip" id="breakBtn" data-line="people = 0" disabled>Try people = 0</button>
-                <button class="chip chip-fix" id="fixBtn" disabled>Add a check</button>
-              </div>
-            </div>
-          </div>
-
-          <ol class="ask-steps" id="askSteps" aria-label="The explanation, step by step"></ol>
-          <p class="ask-foot">These lessons are prepared examples of the kind of learning loopy is building.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section domains" id="subjects" aria-labelledby="domains-title">
-      <div class="wrap">
-        <h2 id="domains-title">Learn across disciplines.<br>Think beyond them.</h2>
-        <p class="lead">These are the kinds of thinking we're building loopy to develop.</p>
-        <div class="domain-grid">
-          <article>
-            <svg class="domain-art" width="100" height="64" viewBox="0 0 100 64" aria-hidden="true" fill="none"><path d="M20 32h18m0 0V14h20M38 32v18h20M65 14h13m0 0v-8h12m-12 8v8h12M65 50h13m0 0v-8h12m-12 8v8h12"/><path class="art-accent" d="M4 25h16v14H4zM57 9h10v10H57zM57 45h10v10H57zM90 3h7v6h-7zM90 19h7v6h-7zM90 39h7v6h-7zM90 55h7v6h-7z"/></svg>
-            <h3>Computational thinking</h3>
-            <p>Break down a problem and design a solution you can test.</p>
-            <a href="#ask" class="q-link">Explore the lessons <span aria-hidden="true">↗</span></a>
-          </article>
-          <article>
-            <svg class="domain-art" width="100" height="64" viewBox="0 0 100 64" aria-hidden="true" fill="none"><path d="M14 32 43 13 83 19 80 48 41 51Z M43 13l37 35M41 51l42-32"/><path class="art-accent" d="M14 32 41 51l39-3"/><g class="art-fill"><circle cx="14" cy="32" r="5"/><circle cx="43" cy="13" r="5"/><circle cx="83" cy="19" r="5"/><circle cx="80" cy="48" r="5"/><circle cx="41" cy="51" r="5"/></g></svg>
-            <h3>Systems thinking</h3>
-            <p>Trace how a change in one part affects everything around it.</p>
-            <a href="#systems" class="q-link">Try the simulation <span aria-hidden="true">↗</span></a>
-          </article>
-          <article>
-            <svg class="domain-art" width="100" height="64" viewBox="0 0 100 64" aria-hidden="true" fill="none"><path d="M8 5v51h86"/><path class="art-accent" d="M9 50C52 50 71 41 91 8"/><g class="art-fill"><circle cx="24" cy="49" r="3.5"/><circle cx="52" cy="44" r="3.5"/><circle cx="73" cy="32" r="3.5"/><circle cx="89" cy="11" r="3.5"/></g></svg>
-            <h3>Mathematical reasoning</h3>
-            <p>Change an assumption and see how it alters the outcome.</p>
-          </article>
-          <article>
-            <svg class="domain-art" width="100" height="64" viewBox="0 0 100 64" aria-hidden="true" fill="none"><path d="m5 50 15-29 15 29Z M14 36h13m17-3h15m-5-5 5 5-5 5"/><path class="art-accent" d="m67 50 2-28 21-9 7 26-17 12Zm2-28 11 29 10-38m-23 37 23-37"/></svg>
-            <h3>Adaptability</h3>
-            <p>Rework a solution when a requirement you counted on changes.</p>
-          </article>
-        </div>
       </div>
     </section>
 
     <section class="section methodology" id="loop" aria-labelledby="loop-title">
       <div class="wrap">
-        <div class="center-copy">
+        <div class="center">
           <h2 id="loop-title">Capability is built in loops.</h2>
-          <p class="lead">Understand a problem, try an approach, observe what happens and adapt. Apply what you learn to the next problem.</p>
+          <p class="lead">Ask a better question. Try an approach, see what happens, and carry what you learn into the next challenge.</p>
         </div>
+        <div class="ribbon-frame">
         <svg class="ribbon" viewBox="0 0 840 300" id="ribbon" aria-hidden="true" fill="none">
-          <path class="track-shadow" d="M420 150C502 72 560 46 639 46c80 0 132 42 132 104s-52 104-132 104c-79 0-137-26-219-104S280 46 201 46C121 46 69 88 69 150s52 104 132 104c79 0 137-26 219-104Z"/>
-          <path id="track" d="M420 150C502 72 560 46 639 46c80 0 132 42 132 104s-52 104-132 104c-79 0-137-26-219-104S280 46 201 46C121 46 69 88 69 150s52 104 132 104c79 0 137-26 219-104Z"/>
-          <g id="stations"></g>
-          <circle id="token" r="5" cx="420" cy="150"/>
+          <defs><path id="track" d="M420 150C502 72 560 46 639 46c80 0 132 42 132 104s-52 104-132 104c-79 0-137-26-219-104S280 46 201 46C121 46 69 88 69 150s52 104 132 104c79 0 137-26 219-104Z"/></defs>
+          <use href="#track" class="track-shadow"/>
+          <use href="#track" class="track-highlight"/>
+          <g id="stations">
+            <g><circle cx="608.55" cy="47.44" r="4"/><text x="608.55" y="26.44" text-anchor="middle">Ask</text></g>
+            <g><circle cx="669.72" cy="251.77" r="4"/><text x="669.72" y="287.77" text-anchor="middle">Try</text></g>
+            <g><circle cx="231.45" cy="47.44" r="4"/><text x="231.45" y="26.44" text-anchor="middle">Build</text></g>
+            <g><circle cx="170.28" cy="251.77" r="4"/><text x="170.28" y="287.77" text-anchor="middle">Prove</text></g>
+            <g><circle cx="420" cy="150" r="4"/><text x="420" y="192.00" text-anchor="middle">Share</text></g>
+          </g>
+          <circle id="static-signal" cx="608.55" cy="47.44" r="4.8"/>
         </svg>
+
+          <span id="method-signal" aria-hidden="true" hidden></span>
+        </div>
         <ol class="loop-stages">
-          <li><strong>Ask</strong><span>Define the problem and ask what matters.</span></li>
-          <li><strong>Try</strong><span>Experiment and observe what changes.</span></li>
-          <li><strong>Build</strong><span>Turn an idea into a working solution.</span></li>
-          <li><strong>Prove</strong><span>Explain the result and adapt it to new constraints.</span></li>
-          <li><strong>Share</strong><span>Share the evidence and apply what you learned again.</span></li>
+          <li><strong>Ask</strong><span>Understand the problem and question what matters.</span></li>
+          <li><strong>Try</strong><span>Experiment with an approach.</span></li>
+          <li><strong>Build</strong><span>Turn understanding into something that works.</span></li>
+          <li><strong>Prove</strong><span>Test, explain and adapt the solution.</span></li>
+          <li><strong>Share</strong><span>Communicate the evidence and apply what you learned again.</span></li>
         </ol>
       </div>
     </section>
 
-    <section class="section light blackbook" id="blackbook" aria-labelledby="blackbook-title">
-      <div class="wrap feature-grid" id="students">
-        <div class="section-copy">
-          <h2 id="blackbook-title">Capability should be visible.</h2>
-          <p class="lead">Beyond completed lessons and certificates, build a record of how you think, solve problems, make decisions and adapt.</p>
+    <section class="section blackbook light" id="blackbook" aria-labelledby="blackbook-title">
+      <div class="wrap book-grid" id="students">
+        <div class="book-intro">
+          <h2 id="blackbook-title">Show what you can actually do.</h2>
+          <p class="lead">Practical work shows how someone approached a problem, tested a solution and adapted when something changed. Capability BlackBook is loopy's planned evidence layer for that work.</p>
+          <p class="demo-note">Practice evidence and controlled assessment evidence have distinct labels and uses.</p>
         </div>
-        <div class="book">
-          <div class="book-heading">
-            <h3>Capability BlackBook</h3>
-            <p>Product concept · Fictional evidence</p>
-          </div>
-          <details open>
-            <summary>Systems under pressure</summary>
-            <ol class="evidence">
-              <li><strong>Constraint identified</strong><span>Demand rose above the original capacity.</span></li>
-              <li><strong>Configuration tested</strong><span>Added a third server and replayed the traffic spike.</span></li>
-              <li><strong>Trade-off evaluated</strong><span>More capacity reduced the queue and required another server.</span></li>
-              <li><strong>Outcome observed</strong><span>Response time fell under the same load.</span></li>
-            </ol>
-          </details>
-          <details>
-            <summary>Debugging under changing requirements</summary>
-            <ol class="evidence">
-              <li><strong>Problem understood</strong><span>A bill split could receive zero participants.</span></li>
-              <li><strong>Test selected</strong><span>Ran the program with zero and positive inputs.</span></li>
-              <li><strong>Decision explained</strong><span>Checked the participant count before dividing.</span></li>
-              <li><strong>Solution adapted</strong><span>Returned a clear message for an empty group.</span></li>
-            </ol>
-          </details>
-        </div>
+        <article class="evidence-record">
+          <header><p class="small-label">Capability BlackBook · Illustrative concept</p><h3>Food-ordering application</h3></header>
+          <details name="blackbook-record" open><summary>Original application behavior</summary><p>With one pizza, one garlic bread and one coffee in the cart, checkout showed ₹577.</p></details>
+          <details name="blackbook-record"><summary>Changed availability requirement</summary><p>Garlic bread became unavailable after being added. Checkout now needs to verify availability.</p></details>
+          <details name="blackbook-record"><summary>Decision taken</summary><p>Tell the customer what changed. With their confirmation, remove the unavailable item and preserve the rest of the order.</p></details>
+          <details name="blackbook-record"><summary>Test cases explored</summary><ul><li>All three items available</li><li>One item unavailable</li><li>Quantity changed after removal</li><li>All items unavailable</li></ul></details>
+          <details name="blackbook-record"><summary>Adapted implementation</summary><p>Recheck stock, update the cart and calculate a new total. With one pizza and one coffee, the total is ₹428.</p></details>
+          <details name="blackbook-record"><summary>Explanation of the result</summary><p>The total is calculated from the current cart before checkout. That keeps the amount consistent with what the customer can order.</p></details>
+        </article>
       </div>
     </section>
 
     <section class="section opportunity" id="pilot" aria-labelledby="opportunity-title">
       <div class="wrap" id="partners">
-        <h2 id="opportunity-title">Capability means opportunity.</h2>
-        <div class="opportunity-grid">
-          <article id="colleges">
-            <svg class="partner-art" viewBox="0 0 214 57" width="214" height="57" aria-hidden="true" fill="none"><path d="M40 28h36m42 0h36m-83-5 5 5-5 5m78-10 5 5-5 5"/><circle cx="26" cy="28" r="14"/><path d="m98 12 16 16-16 16-16-16Z"/><rect x="158" y="12" width="38" height="32" rx="3"/><path class="art-accent" d="m168 28 6 6 12-12"/></svg>
-            <h3>For institutions</h3>
-            <p class="partner-lead">Develop students who can think, build and adapt beyond the classroom.</p>
-            <p>We're exploring how institutions can give students more practice applying ideas and collecting evidence of their progress.</p>
-            <a href="mailto:chetan@loopy.school?subject=loopy%20pilot%20for%20our%20college">Discuss an institutional pilot <span aria-hidden="true">↗</span></a>
-          </article>
-          <article id="recruiters">
-            <svg class="partner-art" viewBox="0 0 214 57" width="214" height="57" aria-hidden="true" fill="none"><rect x="9" y="5" width="32" height="27" rx="2"/><rect x="21" y="25" width="32" height="27" rx="2" class="art-fill"/><path d="M29 34h16m-16 6h12m20-4h22l17-12h39m-5-5 5 5-5 5"/><rect x="145" y="8" width="49" height="41" rx="3"/><path class="art-accent" d="M155 19h29m-29 8h24m-24 8h15"/></svg>
-            <h3>For employers</h3>
-            <p class="partner-lead">Understand what people can actually do.</p>
-            <p>We're exploring practical assessments that show how people reason through a task, explain their decisions and respond to changing requirements.</p>
-            <a href="mailto:chetan@loopy.school?subject=loopy%20for%20campus%20hiring">Discuss a hiring pilot <span aria-hidden="true">↗</span></a>
-          </article>
+        <h2 id="opportunity-title">Capability should create opportunity.</h2>
+        <ol class="opportunity-flow" aria-label="Learning leads to evidence and opportunity"><li>Learning</li><li>Evidence</li><li>Opportunity</li></ol>
+        <div class="audiences">
+          <article><h3>For individuals</h3><p>Develop the confidence to build, solve problems and adapt alongside intelligent tools.</p></article>
+          <article id="colleges"><h3>For institutions</h3><p>Give learners more chances to apply theoretical knowledge through practical work and meaningful experimentation.</p><a class="text-link" href="mailto:chetan@loopy.school?subject=loopy%20pilot%20for%20our%20college">Discuss an institutional pilot <span aria-hidden="true">↗</span></a></article>
+          <article id="recruiters"><h3>For employers</h3><p>Explore practical assessments that show how people reason, solve problems and adapt.</p><a class="text-link" href="mailto:chetan@loopy.school?subject=loopy%20for%20campus%20hiring">Discuss a hiring pilot <span aria-hidden="true">↗</span></a></article>
         </div>
+        <p class="assessment-note">Learning can include AI and external resources. Employer-defined assessments can set their own conditions, including limits on AI use.</p>
       </div>
     </section>
 
     <section class="section vision light" id="vision" aria-labelledby="vision-title">
-      <div class="wrap center-copy">
-        <h2 id="vision-title">More intelligent machines.<br>More capable humans.</h2>
-        <p class="lead">Smarter machines should help people become more capable.</p>
+      <div class="wrap center">
+        <h2 id="vision-title"><span>More intelligent machines.</span><span>More capable humans.</span></h2>
+        <p class="lead">The future of intelligence shouldn't just be about what our machines can become. It should be about what we can become.</p>
       </div>
     </section>
-
     <section class="section early-access" id="early-access" aria-labelledby="early-access-title">
       <div class="wrap center-copy">
         <h2 id="early-access-title">Become part of what's next.</h2>
