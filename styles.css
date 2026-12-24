@@ -96,21 +96,144 @@ h2 + .lead { margin-top: 23px; }
 .mobile-nav { position: absolute; top: 100%; left: 0; right: 0; padding: 8px 16px; background: var(--graphite); border: 1px solid var(--dark-line); }
 .mobile-nav a { display: block; min-height: 44px; }
 
-.hero { text-align: center; overflow: clip; padding-top: clamp(65px, 5.6vw, 100px); background: var(--obsidian); }
+/* The dark overlap gives the orbit room to fade without extending the scroll runway. */
+.hero {
+  --hero-bleed: clamp(76px, 9vw, 142px);
+  position: relative; z-index: 1; isolation: isolate;
+  text-align: center; overflow: clip; padding-top: clamp(65px, 5.6vw, 100px);
+  padding-bottom: var(--hero-bleed); margin-bottom: calc(-1 * var(--hero-bleed));
+  background: var(--obsidian);
+}
+.hero::after {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none; content: "";
+  background:
+    linear-gradient(to right, var(--obsidian), transparent) left / 8% 100% no-repeat,
+    linear-gradient(to left, var(--obsidian), transparent) right / 8% 100% no-repeat,
+    linear-gradient(to bottom, transparent, var(--obsidian)) bottom / 100% calc(var(--hero-bleed) * 1.28) no-repeat;
+}
 .hero h1 { font-size: clamp(49px, 8.1vw, 124px); line-height: .99; letter-spacing: -.055em; }
 .hero .lead { max-width: 600px; margin: 24px auto; }
 .hero .btn { padding-inline: 22px; }
-.orbital { width: min(calc(100% + 20px), 830px); position: relative; left: 50%; transform: translateX(-50%); margin-block: 10px 16px; }
-.orbital svg { width: 100%; height: auto; overflow: visible; }
+.hero :is(h1, .lead, .btn) { position: relative; z-index: 1; }
+.orbital {
+  --orbit-scale: 1.88;
+  --orbit-anchor: 37%;
+  --orbit-fade: 91%;
+  width: min(calc(100% + 20px), 830px);
+  aspect-ratio: 800 / 358;
+  position: relative;
+  margin: 10px auto 16px;
+}
+.orbit-canvas {
+  position: absolute;
+  width: calc(100% * var(--orbit-scale));
+  aspect-ratio: 800 / 358;
+  top: var(--orbit-anchor);
+  left: 47%;
+  transform: translate(-45.625%, -49.44134%);
+}
+.orbit-field, .orbit-center, .orbit-drawing, .orbit-trajectories { position: absolute; }
+.orbit-field {
+  inset: -12.5%;
+  /* Fade the trajectories into the copy above and the hero boundary below. */
+  mask-image: linear-gradient(to bottom, transparent 3%, rgb(0 0 0 / .14) 18%, rgb(0 0 0 / .56) 32%, #000 49% calc(var(--orbit-fade) - 16%), transparent var(--orbit-fade));
+}
+.orbit-center, .orbit-drawing { inset: 0; width: 100%; height: 100%; }
+.orbit-trajectories { inset: 10%; width: 80%; height: 80%; overflow: visible; }
+.orbit-canvas[data-drawing] .orbit-trajectories { visibility: hidden; }
+@media (max-width: 1024px) {
+  .orbital { --orbit-scale: 1.56; --orbit-anchor: 43%; --orbit-fade: 93%; }
+}
+.orbit-accent { opacity: .43; }
+.orbit-halo { opacity: .65; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html:not([data-motion-paused]) .orbit-halo { transition: opacity 400ms ease-out; }
+  html:not([data-motion-paused]) .orbital:hover .orbit-halo { opacity: .91; }
+}
 
-.shift { padding-block: clamp(68px, 8.6vw, 134px); border-block: 1px solid var(--dark-line); }
-.shift-steps { counter-reset: none; }
-.shift-step { border-bottom: 1px solid var(--dark-line); font-size: clamp(31px, 5.1vw, 82px); letter-spacing: -.06em; line-height: 1.06; font-weight: 500; }
-.shift-step > span { display: block; padding-block: .32em; }
-.shift-step:first-child { color: var(--silver); }
-.shift-step:nth-child(2) { color: #dededa; }
-.shift-step em { color: var(--lime); font-style: normal; }
-.shift-summary { margin-top: 26px; max-width: 540px; color: var(--silver); font-size: clamp(16px, 1.42vw, 20px); }
+.shift {
+  --scene-height: calc(100svh - var(--header));
+  background: var(--obsidian);
+}
+.shift-scene {
+  display: grid; align-items: center;
+  min-height: max(380px, var(--scene-height));
+  padding-block: clamp(68px, 10vh, 132px);
+}
+.shift-information { background: var(--obsidian); color: #f4f4f0; }
+.shift-intelligence { background: #e9e7e0; color: #151515; }
+.shift-capability { background: #141414; color: #f4f4f0; }
+.shift-copy h3 { font-size: clamp(43px, 7.15vw, 108px); line-height: 1.01; letter-spacing: -.064em; }
+.shift-copy em { color: var(--lime); font-style: normal; }
+.shift-summary { margin-top: clamp(18px, 2.7vw, 38px); max-width: 33ch; color: var(--silver); font-size: clamp(16px, 1.65vw, 23px); }
+
+@media (max-width: 899px), (pointer: coarse) {
+  .shift-scene { min-height: max(290px, 76svh); }
+  .shift-copy h3 { font-size: clamp(39px, 8.9vw, 70px); }
+}
+@media (max-width: 600px) {
+  .shift-break { display: none; }
+}
+
+/* The section's contain range is exactly the distance the stage stays pinned. */
+@supports (animation-timeline: view()) and (view-timeline-inset: 10px 0) {
+  @media (min-width: 900px) and (min-height: 480px) and (prefers-reduced-motion: no-preference) and (pointer: fine) {
+    html[data-shift-scenes]:not([data-motion-paused]) .shift {
+      min-height: 338svh;
+      view-timeline-name: --shift-runway;
+      view-timeline-inset: var(--header) 0px;
+    }
+    html[data-shift-scenes]:not([data-motion-paused]) .shift-stage {
+      position: sticky; top: var(--header); height: var(--scene-height); overflow: clip; isolation: isolate;
+    }
+    html[data-shift-scenes]:not([data-motion-paused]) .shift-scene {
+      position: absolute; inset: 0; min-height: 0; padding-block: 28px;
+    }
+    html[data-shift-scenes]:not([data-motion-paused]) .shift .shift-copy,
+    html[data-shift-scenes]:not([data-motion-paused]) .shift .shift-summary,
+    html[data-shift-scenes]:not([data-motion-paused]) .shift :is(.shift-intelligence, .shift-capability) {
+      animation-name: var(--scene-animation);
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --shift-runway;
+      animation-range: contain 0% contain 100%;
+    }
+    .shift-information .shift-copy { --scene-animation: shift-info-type; }
+    .shift-intelligence { --scene-animation: shift-ivory-rise; }
+    .shift-intelligence .shift-copy { --scene-animation: shift-intelligence-type; }
+    .shift-capability { --scene-animation: shift-graphite-rise; }
+    .shift-capability .shift-copy { --scene-animation: shift-capability-type; }
+    .shift-summary { --scene-animation: shift-capability-note; }
+  }
+}
+
+@keyframes shift-info-type {
+  0% { transform: translateY(24px); opacity: .68; }
+  12%, 28% { transform: translateY(0); opacity: 1; }
+  46%, 100% { transform: translateY(-32px); opacity: .78; }
+}
+@keyframes shift-ivory-rise {
+  0%, 27% { transform: translateY(100%); }
+  44%, 100% { transform: translateY(0); }
+}
+@keyframes shift-intelligence-type {
+  0%, 29% { transform: translateY(24px); opacity: .75; }
+  47%, 61% { transform: translateY(0); opacity: 1; }
+  79%, 100% { transform: translateY(-32px); opacity: .76; }
+}
+@keyframes shift-graphite-rise {
+  0%, 60% { transform: translateY(100%); }
+  78%, 100% { transform: translateY(0); }
+}
+@keyframes shift-capability-type {
+  0%, 63% { transform: translateY(24px); opacity: .74; }
+  82%, 100% { transform: translateY(0); opacity: 1; }
+}
+@keyframes shift-capability-note {
+  0%, 77% { transform: translateY(13px); opacity: 0; }
+  88%, 100% { transform: translateY(0); opacity: 1; }
+}
 
 .gap-head h2 { max-width: 21ch; font-size: clamp(37px, 5.05vw, 72px); text-wrap: balance; }
 @media (min-width: 901px) {
@@ -385,9 +508,14 @@ input[type="range"] { display: block; width: 100%; min-height: 44px; accent-colo
   .hero { padding-top: 57px; }
   .hero h1 { font-size: clamp(38px, 11.55vw, 63px); }
   .hero .lead { margin-block: 19px; }
-  .orbital { width: calc(100% + 22px); margin-block: 12px 18px; }
-  .orbital svg { min-height: 180px; }
-  .shift-step > span { padding-block: .43em; }
+  .orbital {
+    --orbit-scale: 1.34;
+    --orbit-anchor: 47%;
+    --orbit-fade: 95%;
+    width: calc(100% + 18px);
+    min-height: 180px;
+    margin-block: 12px 18px;
+  }
   .bill-results, .learning-workspace { grid-template-columns: 1fr; }
   .bill-panel { min-height: 0; }
   .workspace-steps { border-inline-end: 0; border-bottom: 1px solid var(--dark-line); }
@@ -437,11 +565,6 @@ input[type="range"] { display: block; width: 100%; min-height: 44px; accent-colo
   html:not([data-motion-paused]) :is(#stations text, .loop-stages strong) { transition: color 170ms ease-out, fill 170ms ease-out; }
 
   @supports (animation-timeline: view()) {
-    html:not([data-motion-paused]) .shift-step > span {
-      animation: shift-emphasis linear both;
-      animation-timeline: view(block);
-      animation-range: entry 18% cover 45%;
-    }
     html:not([data-motion-paused]) .network-links {
       animation: connect-nodes linear both;
       animation-timeline: view(block);
@@ -449,11 +572,9 @@ input[type="range"] { display: block; width: 100%; min-height: 44px; accent-colo
     }
   }
 
-  html[data-scroll-fallback]:not([data-motion-paused]) .shift-step:not([data-passed]) > span { opacity: .75; }
   html[data-scroll-fallback]:not([data-motion-paused]) .network-art:not([data-passed]) .network-links { opacity: .27; }
-  html[data-scroll-fallback]:not([data-motion-paused]) :is(.shift-step > span, .network-links) { transition: opacity 160ms ease-out; }
+  html[data-scroll-fallback]:not([data-motion-paused]) .network-links { transition: opacity 160ms ease-out; }
 }
 
-@keyframes shift-emphasis { from { opacity: .75; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes connect-nodes { from { opacity: .25; } to { opacity: 1; } }
 @keyframes record-open { from { opacity: .68; } to { opacity: 1; } }

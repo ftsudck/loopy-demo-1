@@ -6,6 +6,142 @@
   const root = document.documentElement;
   const motionDisabled = () => reduced.matches || toggle.getAttribute('aria-pressed') === 'true';
 
+  const orbit = document.querySelector('.orbital');
+  const syncOrbit = setupOrbit(orbit);
+
+  function setupOrbit(element) {
+    const canvas = element.querySelector('.orbit-drawing');
+    const surface = element.querySelector('.orbit-canvas');
+    const field = canvas.parentElement;
+    const desktop = matchMedia('(hover: hover) and (pointer: fine)');
+    if (!window.Path2D || !window.IntersectionObserver || !window.ResizeObserver) return () => {};
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return () => {};
+    const radians = Math.PI / 180;
+    const core = surface.querySelector('.orbit-center circle:last-child');
+    const gx = Number(core.getAttribute('cx'));
+    const gy = Number(core.getAttribute('cy'));
+    let paths;
+    let visible = false;
+    let hovered = false;
+    let bounds;
+    let request;
+    let lastFrame;
+    let elapsed = 0;
+    let highlight = 0;
+    let densityQuery;
+    const renderPadding = .125;
+
+    function cachePaths() {
+      // Use the same fixed ellipses and base transforms as the SVG fallback.
+      return [...element.querySelectorAll('.orbit-path')].map((group) => {
+        const ellipse = group.querySelector('ellipse');
+        const number = (attr) => Number(ellipse.getAttribute(attr));
+        const angle = Number(ellipse.getAttribute('transform').match(/rotate\(([-.0-9]+)/)[1]) * radians;
+        const path = new Path2D();
+        path.ellipse(number('cx'), number('cy'), number('rx'), number('ry'), angle, 0, Math.PI * 2);
+        return {
+          path,
+          accent: ellipse.classList.contains('orbit-accent'),
+          opacity: Number(ellipse.getAttribute('opacity') || .43),
+          color: ellipse.getAttribute('stroke'),
+          period: parseFloat(group.style.getPropertyValue('--period')) * 1000,
+          phase: -parseFloat(group.style.getPropertyValue('--phase')) * 1000,
+          swing: parseFloat(group.style.getPropertyValue('--swing')) * radians
+        };
+      });
+    }
+    function sizeCanvas() {
+      const density = devicePixelRatio * (window.visualViewport?.scale || 1);
+      const width = Math.round(bounds.width * density);
+      const height = Math.round(bounds.height * density);
+      if (canvas.width === width && canvas.height === height) return false;
+      canvas.width = width;
+      canvas.height = height;
+      return true;
+    }
+    function draw() {
+      const sx = canvas.width / (800 * (1 + renderPadding * 2));
+      const sy = canvas.height / (358 * (1 + renderPadding * 2));
+      const offsetX = 800 * renderPadding * sx;
+      const offsetY = 358 * renderPadding * sy;
+      ctx.resetTransform();
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.lineWidth = .92;
+      for (const orbit of paths) {
+        const phase = (elapsed + orbit.phase) / orbit.period * Math.PI * 2;
+        const turn = (Math.sin(phase) * .86 + Math.sin(2 * phase + orbit.phase / orbit.period * Math.PI * 2) * .14) * orbit.swing;
+        const scale = 1 + Math.cos(phase + .55) * .011;
+        ctx.setTransform(sx, 0, 0, sy, offsetX, offsetY);
+        ctx.translate(gx, gy);
+        ctx.rotate(turn);
+        ctx.scale(scale, scale);
+        ctx.translate(-gx, 51 - gy);
+        ctx.scale(1, .7);
+        ctx.globalAlpha = orbit.opacity + (orbit.accent ? highlight * .12 : 0);
+        ctx.strokeStyle = orbit.color;
+        ctx.stroke(orbit.path);
+      }
+    }
+    function frame(timestamp) {
+      if (lastFrame === undefined || timestamp - lastFrame >= 30) {
+        const delta = lastFrame === undefined ? 0 : Math.min(64, timestamp - lastFrame);
+        lastFrame = timestamp;
+        elapsed += delta;
+        const target = Number(hovered && desktop.matches);
+        const step = delta / 400;
+        highlight = target > highlight ? Math.min(target, highlight + step) : Math.max(target, highlight - step);
+        draw();
+      }
+      request = requestAnimationFrame(frame);
+    }
+    function sync() {
+      const enabled = !motionDisabled() && visible && !document.hidden && bounds?.width > 0;
+      if (!enabled) {
+        cancelAnimationFrame(request);
+        request = undefined;
+        lastFrame = undefined;
+        if (reduced.matches) {
+          surface.removeAttribute('data-drawing');
+          canvas.hidden = true;
+        } else if (visible && bounds?.width && paths && sizeCanvas()) {
+          draw();
+        }
+        return;
+      }
+      paths ||= cachePaths();
+      if (sizeCanvas() || canvas.hidden) draw();
+      canvas.hidden = false;
+      surface.setAttribute('data-drawing', '');
+      if (request === undefined) request = requestAnimationFrame(frame);
+    }
+
+    new IntersectionObserver(([entry]) => {
+      visible = entry.intersectionRatio >= .12;
+      if (!visible) hovered = false;
+      sync();
+    }, { threshold: .12 }).observe(surface);
+    new ResizeObserver(([entry]) => {
+      bounds = entry.contentRect;
+      sync();
+    }).observe(field);
+
+    function watchDensity() {
+      densityQuery?.removeEventListener('change', watchDensity);
+      densityQuery = matchMedia(`(resolution: ${devicePixelRatio}dppx)`);
+      densityQuery.addEventListener('change', watchDensity);
+      sync();
+    }
+    watchDensity();
+    window.visualViewport?.addEventListener('resize', sync);
+    surface.addEventListener('pointerenter', (event) => {
+      hovered = event.pointerType === 'mouse';
+    });
+    surface.addEventListener('pointerleave', () => { hovered = false; });
+    document.addEventListener('visibilitychange', sync);
+    return sync;
+  }
+
   /* The artwork stays fixed. A single HTML signal moves over cached points on top. */
   const ribbon = document.getElementById('ribbon');
   const frame = ribbon.parentElement;
@@ -110,11 +246,12 @@
         else if (entry.boundingClientRect.top > (entry.rootBounds?.bottom ?? innerHeight)) entry.target.removeAttribute('data-passed');
       });
     }, { rootMargin: '0px 0px -35% 0px' });
-    document.querySelectorAll('.shift-step, .network-art').forEach((element) => keepEmphasis.observe(element));
+    document.querySelectorAll('.network-art').forEach((element) => keepEmphasis.observe(element));
   }
   function updatePreference() {
     root.toggleAttribute('data-motion-paused', motionDisabled());
     toggle.hidden = reduced.matches;
+    syncOrbit();
     syncSignal();
   }
   toggle.addEventListener('click', () => {
@@ -123,4 +260,5 @@
   });
   reduced.addEventListener('change', updatePreference);
   updatePreference();
+  root.setAttribute('data-shift-scenes', '');
 })();
