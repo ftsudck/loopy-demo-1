@@ -327,4 +327,40 @@
   [startProject, changeRequirement, reset].forEach((button) => { button.disabled = false; });
   drawCart();
 
+  /* Capability BlackBook */
+  const evidenceTabs = $('.book-tabs');
+  const capabilityTabs = [...evidenceTabs.querySelectorAll('[role="tab"]')];
+  const evidencePanels = capabilityTabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+
+  function selectCapability(index) {
+    capabilityTabs.forEach((tab, position) => {
+      const selected = index === position;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      evidencePanels[position].hidden = !selected;
+    });
+  }
+
+  capabilityTabs.forEach((tab, index) => {
+    const panel = evidencePanels[index];
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-labelledby', tab.id);
+    panel.tabIndex = 0;
+    tab.addEventListener('click', () => selectCapability(index));
+    tab.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse' && !evidenceTabs.contains(document.activeElement)) selectCapability(index);
+    });
+    tab.addEventListener('keydown', event => {
+      const last = capabilityTabs.length - 1;
+      const destinations = { ArrowLeft: index === 0 ? last : index - 1, ArrowRight: index === last ? 0 : index + 1, Home: 0, End: last };
+      if (!Object.hasOwn(destinations, event.key)) return;
+      event.preventDefault();
+      const next = destinations[event.key];
+      selectCapability(next);
+      capabilityTabs[next].focus();
+    });
+  });
+  selectCapability(0);
+  evidenceTabs.hidden = false;
+
 })();

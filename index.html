@@ -18,8 +18,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/loop.png" type="image/png">
   <link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=frontier-5-method-lens">
-  <script defer src="main.js?v=frontier-5-project-challenge"></script>
+  <link rel="stylesheet" href="styles.css?v=frontier-5-blackbook-portfolio">
+  <script defer src="main.js?v=frontier-5-blackbook-portfolio"></script>
   <script defer src="motion.js?v=frontier-5-method-lens"></script>
   <script defer src="waitlist.js?v=frontier-3"></script>
 </head>
@@ -610,18 +610,79 @@ const total = expenses.reduce(
     <section class="section blackbook light" id="blackbook" aria-labelledby="blackbook-title">
       <div class="wrap book-grid" id="students">
         <div class="book-intro">
-          <h2 id="blackbook-title">Show what you can actually do.</h2>
-          <p class="lead">Practical work shows how someone approached a problem, tested a solution and adapted when something changed. Capability BlackBook is loopy's planned evidence layer for that work.</p>
-          <p class="demo-note">Practice evidence and controlled assessment evidence have distinct labels and uses.</p>
+          <p class="book-introducing">Introducing Capability BlackBook</p>
+          <h2 id="blackbook-title"><span>Don't just list your skills.</span> <span>Show them.</span></h2>
+          <p class="lead">A living record of what you've built, how you've solved problems, the decisions you've made, and how you've adapted when things changed.</p>
+          <p class="book-audience">Give educators and employers a deeper look at how you think, build and adapt.</p>
+          <p class="book-closing">Built through learning. Backed by evidence.</p>
         </div>
-        <article class="evidence-record">
-          <header><p class="small-label">Capability BlackBook · Illustrative concept</p><h3>Food-ordering application</h3></header>
-          <details name="blackbook-record" open><summary>Original application behavior</summary><p>With one pizza, one garlic bread and one coffee in the cart, checkout showed ₹577.</p></details>
-          <details name="blackbook-record"><summary>Changed availability requirement</summary><p>Garlic bread became unavailable after being added. Checkout now needs to verify availability.</p></details>
-          <details name="blackbook-record"><summary>Decision taken</summary><p>Tell the customer what changed. With their confirmation, remove the unavailable item and preserve the rest of the order.</p></details>
-          <details name="blackbook-record"><summary>Test cases explored</summary><ul><li>All three items available</li><li>One item unavailable</li><li>Quantity changed after removal</li><li>All items unavailable</li></ul></details>
-          <details name="blackbook-record"><summary>Adapted implementation</summary><p>Recheck stock, update the cart and calculate a new total. With one pizza and one coffee, the total is ₹428.</p></details>
-          <details name="blackbook-record"><summary>Explanation of the result</summary><p>The total is calculated from the current cart before checkout. That keeps the amount consistent with what the customer can order.</p></details>
+
+        <article class="book-portfolio" aria-labelledby="book-learner">
+          <div class="book-brand"><span class="wordmark">loopy<span>.</span></span><span>BlackBook</span></div>
+          <header class="book-profile">
+            <div class="book-avatar" aria-hidden="true">AR</div>
+            <div><h3 id="book-learner">Aarav Rao</h3><p>Aspiring software engineer</p></div>
+            <p class="book-preview">Concept preview · Planned<br>Fictional learner</p>
+          </header>
+
+          <div class="book-evidence">
+            <div class="book-tabs" role="tablist" aria-label="Capabilities explored" hidden>
+              <button type="button" role="tab" id="book-problem-tab" aria-controls="book-problem" aria-selected="true" aria-labelledby="book-problem-name" aria-describedby="book-problem-tag">
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="M12 7v4m0 0L5 17m7-6 7 6"/><circle cx="12" cy="4.5" r="2.5"/><circle cx="4.5" cy="19" r="2.5"/><circle cx="19.5" cy="19" r="2.5"/></svg>
+                <span><strong id="book-problem-name">Problem-solving</strong><small id="book-problem-tag">Decisions &amp; reasoning</small></span>
+              </button>
+              <button type="button" role="tab" id="book-technical-tab" aria-controls="book-technical" aria-selected="false" tabindex="-1" aria-labelledby="book-technical-name" aria-describedby="book-technical-tag">
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 5l-4 14"/></svg>
+                <span><strong id="book-technical-name">Technical understanding</strong><small id="book-technical-tag">Logic &amp; implementation</small></span>
+              </button>
+              <button type="button" role="tab" id="book-testing-tab" aria-controls="book-testing" aria-selected="false" tabindex="-1" aria-labelledby="book-testing-name" aria-describedby="book-testing-tag">
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><rect x="3" y="4" width="11" height="13" rx="2"/><path d="m6 10 2 2 3-4m8 11 3 3"/><circle cx="17" cy="17" r="3"/></svg>
+                <span><strong id="book-testing-name">Testing &amp; debugging</strong><small id="book-testing-tag">Test cases &amp; outcomes</small></span>
+              </button>
+              <button type="button" role="tab" id="book-adapt-tab" aria-controls="book-adapt" aria-selected="false" tabindex="-1" aria-labelledby="book-adapt-name" aria-describedby="book-adapt-tag">
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="M3 7h12a4 4 0 0 1 4 4v1m-3-3 3 3 3-3M21 17H9a4 4 0 0 1-4-4v-1m-3 3 3-3 3 3"/></svg>
+                <span><strong id="book-adapt-name">Adaptability</strong><small id="book-adapt-tag">Changing requirements</small></span>
+              </button>
+            </div>
+          <div class="book-project">
+            <p class="book-kicker">Featured project evidence</p>
+            <h4>Food-ordering application</h4>
+            <div class="book-orders">
+              <div><span>Original order</span><strong>₹577</strong></div>
+              <span class="book-arrow" aria-hidden="true">→</span>
+              <div><span>Adapted order</span><strong>₹428</strong></div>
+            </div>
+            <p class="book-change">An unavailable ₹149 item was removed with customer confirmation, preserving the remaining order.</p>
+          </div>
+
+            <div class="book-viewer">
+              <section class="book-detail" id="book-problem" aria-labelledby="book-problem-title">
+                <h5 id="book-problem-title">Problem-solving</h5>
+                <p><strong>Original behavior</strong> Checkout totaled one pizza, one garlic bread and one coffee at ₹577.</p>
+                <p><strong>Decision</strong> Ask before removing the unavailable garlic bread so the customer can keep the rest of the order.</p>
+              </section>
+              <section class="book-detail" id="book-technical" aria-labelledby="book-technical-title">
+                <h5 id="book-technical-title">Technical understanding</h5>
+                <p><strong>Adapted implementation</strong> Recheck stock before checkout, update the cart after confirmation and recalculate from current quantities.</p>
+                <p><strong>Why it works</strong> The total reflects the items the kitchen can provide.</p>
+              </section>
+              <section class="book-detail" id="book-testing" aria-labelledby="book-testing-title">
+                <h5 id="book-testing-title">Testing &amp; debugging</h5>
+                <p><strong>Test cases</strong> All items available, one item unavailable, quantity changed after removal, and all items unavailable.</p>
+                <p><strong>Result</strong> Checkout accepted the adapted ₹428 order and blocked checkout for an empty cart.</p>
+              </section>
+              <section class="book-detail" id="book-adapt" aria-labelledby="book-adapt-title">
+                <h5 id="book-adapt-title">Adaptability</h5>
+                <p><strong>Changed requirement</strong> Garlic bread went out of stock after it had been added to the cart.</p>
+                <p><strong>Response</strong> Remove it with confirmation, keep the pizza and coffee, and update the amount due to ₹428.</p>
+              </section>
+            </div>
+          </div>
+
+          <footer class="book-records">
+            <div><strong>Project-based practice</strong><p>AI tools permitted during learning. Evidence reflects work in an open learning environment.</p></div>
+            <div><strong>Controlled assessment</strong><p>Separate assessment conditions and restrictions apply. No assessment recorded.</p></div>
+          </footer>
         </article>
       </div>
     </section>
