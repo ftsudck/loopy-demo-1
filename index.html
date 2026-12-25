@@ -18,11 +18,11 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/loop.png" type="image/png">
   <link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=frontier-5-cinematic-closing">
+  <link rel="stylesheet" href="styles.css?v=frontier-5-cinematic-footer">
   <script defer src="main.js?v=frontier-5-blackbook-portfolio"></script>
   <script defer src="motion.js?v=frontier-5-method-lens"></script>
   <script defer src="waitlist.js?v=frontier-3"></script>
-  <script defer src="closing.js?v=frontier-5-cinematic-closing"></script>
+  <script defer src="closing.js?v=frontier-5-cinematic-footer"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -44,6 +44,14 @@
     </div>
   </header>
 
+  <div class="site-shell">
+    <div class="closing-backdrop" aria-hidden="true">
+      <div class="closing-media">
+        <div class="closing-film">
+          <video class="closing-video" autoplay muted loop playsinline preload="none" tabindex="-1" data-src="assets/loopy-closing.mp4" data-webm="assets/loopy-closing.webm"></video>
+        </div>
+      </div>
+    </div>
   <main id="main" tabindex="-1">
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="wrap hero-inner">
@@ -735,9 +743,6 @@ const total = expenses.reduce(
 
     <div class="closing" id="vision" tabindex="-1">
       <div class="closing-stage">
-        <div class="closing-media" aria-hidden="true">
-          <video class="closing-video" autoplay muted loop playsinline preload="none" tabindex="-1" data-src="assets/loopy-closing.mp4" data-webm="assets/loopy-closing.webm"></video>
-        </div>
         <section class="vision" aria-labelledby="vision-title">
           <div class="wrap center">
             <h2 id="vision-title"><span>More intelligent machines.</span><span>More capable humans.</span></h2>
@@ -781,21 +786,38 @@ const total = expenses.reduce(
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <a class="wordmark" href="#top" aria-label="loopy home">loopy<span>.</span></a>
-      <nav aria-label="Footer navigation">
-        <a href="#vision">Vision</a>
-        <a href="#experience">Experience</a>
-        <a href="#loop">Methodology</a>
-        <a href="#pilot">Partnerships</a>
-        <a href="mailto:chetan@loopy.school">Contact</a>
-      </nav>
-      <div class="footer-meta">
-        <button class="text-button" id="motion-toggle" type="button" aria-pressed="false" hidden>Pause animations</button>
+  <footer class="site-footer" id="site-footer">
+    <div class="footer-navigation">
+      <div class="wrap footer-inner">
+        <nav aria-label="Explore loopy">
+          <h2>Explore</h2>
+          <a href="#vision">Vision</a>
+          <a href="#experience">Experience</a>
+          <a href="#loop">Methodology</a>
+          <a href="#early-access">Early access</a>
+        </nav>
+        <nav aria-label="Partnerships and contact">
+          <h2>Work with loopy</h2>
+          <a href="#pilot">Partnerships</a>
+          <a href="mailto:chetan@loopy.school?subject=loopy%20pilot%20for%20our%20college">Discuss an institutional pilot</a>
+          <a href="mailto:chetan@loopy.school?subject=loopy%20pilot%20for%20campus%20hiring">Discuss a hiring pilot</a>
+          <a href="mailto:chetan@loopy.school">Contact</a>
+        </nav>
+      </div>
+    </div>
+    <a class="footer-wordmark" href="#top" aria-label="loopy home">
+      <span class="footer-logo-mask">
+        <img class="footer-logo-static" src="assets/loopy-footer-static.webp" width="1808" height="789" alt="" loading="lazy">
+        <img class="footer-logo-cutout" src="assets/loopy-footer-cutout.webp" width="1808" height="789" alt="" loading="lazy">
+      </span>
+    </a>
+    <div class="footer-bottom">
+      <div class="wrap footer-meta">
         <small>© loopy</small>
+        <button class="text-button" id="motion-toggle" type="button" aria-pressed="false" hidden>Pause animations</button>
       </div>
     </div>
   </footer>
+  </div>
 </body>
 </html>

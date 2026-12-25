@@ -7,7 +7,10 @@
   const signup = closing.querySelector('.early-access');
   const signupTitle = signup.querySelector('h2');
   const anchor = closing.querySelector('.closing-signup-anchor');
-  const video = closing.querySelector('video');
+  const shell = document.querySelector('.site-shell');
+  const backdrop = shell.querySelector('.closing-backdrop');
+  const media = backdrop.querySelector('.closing-media');
+  const video = media.querySelector('video');
   const root = document.documentElement;
   const stickyScreen = matchMedia('(min-height: 560px) and (prefers-reduced-motion: no-preference)');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -16,34 +19,47 @@
 
   let start = 0;
   let distance = 1;
+  let footerStart = 0;
+  let clearDistance = 1;
   let near = false;
   let visible = false;
   let sticky = false;
   let frame = null;
   let autoplayBlocked = false;
   let lastProgress;
+  let lastBlur;
 
   function measure() {
     const header = parseFloat(getComputedStyle(root).getPropertyValue('--header'));
-    start = closing.getBoundingClientRect().top + scrollY - header;
-    distance = Math.max(1, closing.offsetHeight - stage.offsetHeight);
+    const box = closing.getBoundingClientRect();
+    const stageHeight = stage.offsetHeight;
+    start = box.top + scrollY - header;
+    distance = Math.max(1, closing.offsetHeight - stageHeight);
+    footerStart = sticky ? start + distance : box.bottom + scrollY - stageHeight - header;
+    clearDistance = Math.min(380, stageHeight * .55);
+    shell.style.setProperty('--backdrop-top', (box.top - shell.getBoundingClientRect().top) + 'px');
   }
 
   function draw() {
     if (frame !== null) cancelAnimationFrame(frame);
     frame = null;
-    if (!sticky) return;
     const progress = clamp((scrollY - start) / distance);
+    const span = (from, to) => clamp((progress - from) / (to - from));
+    const clear = span(.35, .65);
+    const footerClear = clamp((scrollY - footerStart) / clearDistance);
+    const blur = ((sticky ? 40 - clear * 32 : 18) * (1 - footerClear)).toFixed(2) + 'px';
+    if (blur !== lastBlur) {
+      backdrop.style.setProperty('--closing-blur', blur);
+      lastBlur = blur;
+    }
+    if (!sticky) return;
     if (progress === lastProgress) return;
     lastProgress = progress;
-    const span = (from, to) => clamp((progress - from) / (to - from));
     const outgoing = span(.2, .45);
     const copy = span(.25, .49);
-    const clear = span(.35, .65);
     const incoming = span(.56, .8);
     const css = closing.style;
 
-    css.setProperty('--closing-blur', (40 - clear * 32).toFixed(2) + 'px');
     css.setProperty('--closing-shade', (.74 - clear * .19).toFixed(3));
     css.setProperty('--closing-vision', (1 - outgoing).toFixed(3));
     css.setProperty('--closing-vision-y', (-32 * outgoing).toFixed(2) + 'px');
@@ -58,7 +74,7 @@
   }
 
   function requestDraw() {
-    if (sticky && near && frame === null) frame = requestAnimationFrame(draw);
+    if (near && frame === null) frame = requestAnimationFrame(draw);
   }
 
   function syncVideo() {
@@ -74,10 +90,13 @@
     } else {
       video.pause();
     }
-    if (motion.matches || connection?.saveData) closing.removeAttribute('data-video-ready');
+    if (motion.matches || connection?.saveData) shell.removeAttribute('data-video-ready');
+    shell.toggleAttribute('data-cutout-active', motionAllowed && shell.hasAttribute('data-video-ready'));
   }
 
   function syncLayout() {
+    const canShare = 'IntersectionObserver' in window && !motion.matches && !connection?.saveData;
+    shell.toggleAttribute('data-shared-media', canShare);
     const next = 'IntersectionObserver' in window && stickyScreen.matches && !root.hasAttribute('data-motion-paused');
     if (sticky !== next) {
       sticky = next;
@@ -108,9 +127,13 @@
 
   signupTitle.tabIndex = -1;
   video.autoplay = false;
-  video.addEventListener('playing', () => closing.setAttribute('data-video-ready', ''));
+  video.addEventListener('playing', () => {
+    shell.setAttribute('data-video-ready', '');
+    shell.toggleAttribute('data-cutout-active', !motion.matches && !root.hasAttribute('data-motion-paused') && !connection?.saveData);
+  });
   video.addEventListener('error', () => {
-    closing.removeAttribute('data-video-ready');
+    shell.removeAttribute('data-video-ready');
+    shell.removeAttribute('data-cutout-active');
     if (video.getAttribute('src') === video.dataset.webm) {
       autoplayBlocked = false;
       video.src = video.dataset.src;
@@ -124,11 +147,11 @@
       near = entry.isIntersecting;
       if (near) { measure(); requestDraw(); }
       syncVideo();
-    }, { rootMargin: '650px 0px' }).observe(closing);
+    }, { rootMargin: '650px 0px' }).observe(backdrop);
     new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       syncVideo();
-    }).observe(stage);
+    }).observe(media);
   }
   if ('ResizeObserver' in window) {
     new ResizeObserver(() => { measure(); requestDraw(); }).observe(document.body);
@@ -145,6 +168,6 @@
     attributes: true, attributeFilter: ['data-motion-paused']
   });
   motion.addEventListener('change', () => { syncLayout(); syncVideo(); });
-  connection?.addEventListener('change', syncVideo);
+  connection?.addEventListener('change', () => { syncLayout(); syncVideo(); });
   window.addEventListener('load', landOnSignup, { once: true });
 })();
