@@ -878,14 +878,119 @@ input[type="range"] { display: block; width: 100%; min-height: 44px; accent-colo
 @keyframes book-enter { from { opacity: .62; transform: translateY(9px); } to { opacity: 1; transform: none; } }
 @keyframes book-detail-open { from { opacity: .66; transform: translateY(5px) scale(.98); } to { opacity: 1; transform: none; } }
 
-.opportunity h2 { max-width: 16ch; text-wrap: initial; }
-.opportunity-flow { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; list-style: none; padding: 0; margin-block: 26px 18px; color: var(--stone); font-size: clamp(15px, 2vw, 24px); }
-.opportunity-flow li + li::before { content: "→"; margin-inline-end: 12px; color: var(--titanium); }
-.audiences { display: grid; grid-template-columns: .9fr 1fr 1fr; gap: 20px 28px; border-block: 1px solid var(--dark-line); padding-block: 18px; }
-.audiences h3 { font-size: 20px; }
-.audiences p { margin-top: 6px; color: var(--silver); }
-.audiences .text-link { margin-top: 4px; font-size: 14px; }
-.assessment-note { max-width: 680px; margin-top: 16px; color: var(--silver); font-size: 14px; }
+.opportunity { background: var(--obsidian); }
+.opportunity h2 {
+  font-size: clamp(40px, 6.3vw, 89px); line-height: 1;
+  text-wrap: initial;
+}
+.opportunity h2 span { display: block; }
+.opportunity-flow {
+  display: flex; align-items: center; gap: clamp(7px, 2vw, 28px);
+  max-width: 700px; padding: 0; margin-block: clamp(24px, 3.7vw, 50px) 14px;
+  list-style: none; color: var(--stone); font-size: clamp(13px, 2vw, 25px);
+}
+.opportunity-flow li { display: flex; align-items: center; gap: inherit; min-width: 0; }
+.opportunity-flow li:not(:last-child) { flex: 1; }
+.opportunity-flow li:not(:last-child)::after {
+  content: ""; flex: 1; min-width: 8px; height: 1px;
+  background: #857c68; transform-origin: left;
+}
+.opportunity-flow li:last-child { color: var(--lime); }
+.opportunity-stage { padding-block: clamp(24px, 4vw, 54px); }
+.audiences { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.5vw, 22px); }
+.opportunity-entry { display: flex; min-width: 0; }
+.opportunity-card {
+  --card-surface: var(--ivory);
+  display: flex; flex: 1; flex-direction: column; align-items: flex-start; min-width: 0;
+  min-height: clamp(338px, 30vw, 425px); padding: clamp(20px, 2.7vw, 39px);
+  border: 1px solid transparent; border-radius: 12px; background: var(--card-surface);
+  background-clip: padding-box;
+}
+.opportunity-learners .opportunity-card { --card-surface: #ded6c7; }
+.opportunity-institutions .opportunity-card { --card-surface: var(--graphite); border-color: var(--dark-line); }
+.opportunity-card .opportunity-audience { font-size: 13px; font-weight: 600; margin: 0 0 clamp(23px, 3vw, 43px); }
+.opportunity-institutions .opportunity-audience { color: var(--lime); }
+.opportunity-card h3 { max-width: 14ch; font-size: clamp(28px, 3.35vw, 49px); letter-spacing: -.057em; line-height: 1.02; }
+.opportunity-card h3 + p { margin-block: 12px 20px; max-width: 34ch; line-height: 1.45; color: var(--ink-muted); }
+.opportunity-institutions h3 + p { color: var(--silver); }
+.opportunity-card .text-link { margin-top: auto; font-size: 14px; font-weight: 600; }
+.opportunity-card .text-link span { display: inline-block; }
+.opportunity-card:focus-within, .opportunity-card:active { border-color: #8f856f; background-image: linear-gradient(145deg, #ffffff17, transparent 75%); }
+.assessment-note { max-width: 680px; margin-block: 14px 12px; color: var(--silver); font-size: 14px; }
+.assessment-note summary { width: fit-content; min-height: 40px; color: var(--stone); }
+.assessment-note p { max-width: 62ch; }
+@media (max-width: 900px), (max-height: 679px) {
+  .audiences { grid-template-columns: 1fr; max-width: 610px; }
+  .opportunity-card { min-height: 310px; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .opportunity-card:hover { border-color: #8f856f; background-image: linear-gradient(145deg, #ffffff17, transparent 75%); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion-paused]) .opportunity-card { transition: transform 220ms ease-out, border-color 220ms ease-out; }
+  html:not([data-motion-paused]) .opportunity-card .text-link span { transition: transform 220ms ease-out; }
+  html:not([data-motion-paused]) .opportunity-card:focus-within { transform: translateY(-6px); }
+  html:not([data-motion-paused]) .opportunity-card:focus-within .text-link span { transform: translate(3px,-3px); }
+  @media (hover: hover) and (pointer: fine) {
+    html:not([data-motion-paused]) .opportunity-card:hover { transform: translateY(-6px); }
+    html:not([data-motion-paused]) .opportunity-card:hover .text-link span { transform: translate(3px,-3px); }
+  }
+  @supports (animation-timeline: view()) and (animation-range: contain 0% contain 100%) and (view-timeline-inset: 1px 0) {
+    html[data-shift-scenes]:not([data-motion-paused]) .opportunity-intro { view-timeline: --opportunity-intro block; }
+    html[data-shift-scenes]:not([data-motion-paused]) .opportunity-intro :is(h2 span, .opportunity-flow span) {
+      animation: opportunity-focus linear both;
+      animation-timeline: --opportunity-intro;
+      animation-range: entry var(--op-from) entry var(--op-to);
+    }
+    .opportunity h2 span:first-child { --op-from: 0%; --op-to: 33%; }
+    .opportunity h2 span:last-child { --op-from: 13%; --op-to: 46%; }
+    .opportunity-flow li:first-child span { --op-from: 42%; --op-to: 58%; }
+    .opportunity-flow li:nth-child(2) span { --op-from: 60%; --op-to: 75%; }
+    .opportunity-flow li:last-child span { --op-from: 77%; --op-to: 94%; }
+    html[data-shift-scenes]:not([data-motion-paused]) .opportunity-flow li:not(:last-child)::after {
+      animation: opportunity-connector linear both;
+      animation-timeline: --opportunity-intro;
+      animation-range: entry 50% entry 65%;
+    }
+    html[data-shift-scenes]:not([data-motion-paused]) .opportunity-flow li:nth-child(2)::after { animation-range: entry 69% entry 82%; }
+
+    @media (min-width: 1100px) and (min-height: 680px) and (pointer: fine) {
+      html[data-shift-scenes]:not([data-motion-paused]) .opportunity-runway {
+        min-height: 245svh; view-timeline: --opportunity-cards block; view-timeline-inset: var(--header) 0;
+      }
+      html[data-shift-scenes]:not([data-motion-paused]) .opportunity-stage {
+        display: grid; align-items: center; min-height: calc(100svh - var(--header)); position: sticky; top: var(--header);
+        overflow: clip;
+      }
+      html[data-shift-scenes]:not([data-motion-paused]) .opportunity-entry {
+        animation: opportunity-card-rise linear both; animation-timeline: --opportunity-cards;
+        animation-range: contain var(--op-from) contain var(--op-to);
+      }
+      html[data-shift-scenes]:not([data-motion-paused]) .opportunity-learners { animation-range: entry 79% contain 13%; }
+      .opportunity-institutions { --op-from: 29%; --op-to: 47%; }
+      .opportunity-employers { --op-from: 61%; --op-to: 79%; }
+      html[data-shift-scenes]:not([data-motion-paused]) .opportunity-entry:focus-within,
+      html[data-shift-scenes]:not([data-motion-paused]) .opportunity-entry:target,
+      html[data-shift-scenes]:not([data-motion-paused]) .opportunity-entry:has(:target) { animation-name: none; }
+    }
+    @media (max-width: 1099px), (max-height: 679px), (pointer: coarse) {
+      html[data-shift-scenes]:not([data-motion-paused]) .opportunity-entry {
+        animation: opportunity-focus linear both; animation-timeline: view();
+        animation-range: entry 0% entry 58%;
+      }
+    }
+  }
+}
+@keyframes opportunity-focus {
+  from { transform: translateY(12px); opacity: .18; filter: blur(3px); }
+  to { transform: none; opacity: 1; filter: none; }
+}
+@keyframes opportunity-card-rise {
+  from { transform: translateY(60px); opacity: 0; filter: blur(3px); }
+  75% { filter: none; }
+  to { transform: none; opacity: 1; filter: none; }
+}
+@keyframes opportunity-connector { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 .vision { padding-block: clamp(92px, 13vw, 196px); background: #e9e6dd; }
 .vision h2 { font-size: clamp(38px, 7.4vw, 112px); line-height: .99; }
@@ -962,8 +1067,6 @@ input[type="range"] { display: block; width: 100%; min-height: 44px; accent-colo
   .loop-stages { grid-template-columns: 1fr; }
   .loop-stages li, .loop-stages li:first-child { display: grid; grid-template-columns: 60px 1fr; gap: 10px; padding: 8px 2px; }
   .loop-stages li + li { border-inline-start: 0; border-top: 1px solid var(--dark-line); }
-  .audiences { grid-template-columns: 1fr; }
-  .audiences article + article { border-top: 1px solid var(--dark-line); padding-top: 13px; }
   .vision h2 { font-size: clamp(37px, 10vw, 59px); }
   .early-access-controls, .rule-list { grid-template-columns: 1fr; }
   .footer-inner nav { order: 1; width: 100%; }
