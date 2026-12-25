@@ -18,9 +18,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/loop.png" type="image/png">
   <link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=frontier-5-project-challenge">
+  <link rel="stylesheet" href="styles.css?v=frontier-5-builder-camera">
   <script defer src="main.js?v=frontier-5-project-challenge"></script>
-  <script defer src="lessons.js?v=frontier-5"></script>
   <script defer src="motion.js?v=frontier-5-living-network"></script>
   <script defer src="waitlist.js?v=frontier-3"></script>
 </head>
@@ -487,168 +486,90 @@
       </div>
     </section>
 
-    <section class="section secondary" id="subjects" aria-labelledby="lessons-title">
-      <div class="wrap" id="lessons">
-        <div class="section-head">
-          <h2 id="lessons-title">Build something. Then build something better.</h2>
-          <p class="lead">Start with programming and technical foundations. Apply a concept, debug a failure, then use what you learned on a more demanding project.</p>
+    <section class="builder-journey" id="subjects" aria-labelledby="lessons-title">
+      <h2 class="sr-only" id="lessons-title">An expense tracker, from first build to verified fix</h2>
+      <div class="builder-stage" id="lessons">
+        <div class="builder-device">
+          <div class="builder-lid">
+            <div class="builder-display">
+              <div class="builder-chrome"><span>Expense tracker</span><span>Illustrative workspace</span></div>
+              <div class="builder-track">
+                <article class="builder-scene builder-first">
+                  <h3>Anyone can build something now.</h3>
+                  <div class="builder-columns">
+                    <div class="builder-editor">
+                      <p class="builder-prompt"><span>You → AI</span>Build a small expense tracker that adds up what I spend.</p>
+                      <pre class="builder-code"><code>const expenses = [
+  { id: "A01", amount: 150 },
+  { id: "A02", amount: 500 }
+];
+const total = expenses.reduce(
+  (sum, item) =&gt; sum + item.amount, 0
+);</code></pre>
+                    </div>
+                    <div class="builder-receipt builder-first-receipt">
+                      <h4>Expenses</h4>
+                      <ul><li><span>Coffee</span><span>₹150</span></li><li><span>Groceries</span><span>₹500</span></li></ul>
+                      <p class="builder-total"><span>Total</span><strong>₹650</strong></p>
+                    </div>
+                  </div>
+                </article>
+                <article class="builder-scene builder-failure">
+                  <h3>Until something breaks.</h3>
+                  <div class="builder-columns">
+                    <div class="builder-receipt">
+                      <h4>Expenses</h4>
+                      <ul>
+                        <li><span>Coffee <small>A01</small></span><span>₹150</span></li>
+                        <li><span>Groceries <small>A02</small></span><span>₹500</span></li>
+                        <li class="builder-duplicate"><span>Groceries <small>A02 · Repeated</small></span><span>₹500</span></li>
+                      </ul>
+                      <p class="builder-total builder-wrong"><span>Total</span><span class="builder-amount"><strong aria-hidden="true" class="builder-before">₹650</strong><strong class="builder-after">₹1,150</strong></span></p>
+                    </div>
+                    <p class="builder-question">Why is the same transaction being counted twice?</p>
+                  </div>
+                </article>
+                <article class="builder-scene builder-system">
+                  <h3>Understand what's underneath.</h3>
+                  <ol class="builder-flow" aria-label="How the expense tracker processes a transaction">
+                    <li><strong>Input</strong><span>Groceries · ₹500</span></li>
+                    <li><strong>Validation</strong><span>Is the amount valid?</span></li>
+                    <li class="builder-id"><strong>Transaction ID</strong><span>Has A02 arrived already?</span></li>
+                    <li><strong>Stored data</strong><span>Saved expenses</span></li>
+                    <li><strong>Calculated total</strong><span>Sum of saved amounts</span></li>
+                  </ol>
+                  <div class="builder-columns builder-system-notes">
+                    <div class="builder-loop"><img src="assets/loop.png" alt="" width="34" height="34"><div><strong>Loop</strong><p>What makes each transaction unique? What happens if the same transaction arrives twice?</p></div></div>
+                    <div class="builder-fix"><p>The app checks the amount but lets the same ID through twice.</p><code>if (seen.has(id)) return;</code><p>Check the ID before saving the expense.</p></div>
+                  </div>
+                </article>
+                <article class="builder-scene builder-engineer">
+                  <h3>Build with AI. Think for yourself.</h3>
+                  <div class="builder-columns">
+                    <div class="builder-tests">
+                      <p class="builder-applied"><strong>Correction applied</strong><code>if (seen.has(id)) return;</code></p>
+                      <ul aria-label="Verification results">
+                        <li><span>New valid transaction</span><strong>Accepted</strong></li>
+                        <li><span>Duplicate transaction</span><strong>Prevented</strong></li>
+                        <li><span>Invalid amount</span><strong>Rejected</strong></li>
+                      </ul>
+                      <p class="builder-next-test"><strong>Loop</strong> Which edge case would you test next?</p>
+                    </div>
+                    <div class="builder-receipt">
+                      <h4>Original expenses</h4>
+                      <ul><li><span>Coffee</span><span>₹150</span></li><li><span>Groceries</span><span>₹500</span></li></ul>
+                      <p class="builder-total"><span>Verified total</span><strong>₹650</strong></p>
+                    </div>
+                  </div>
+                </article>
+                <article class="builder-scene builder-finale">
+                  <h3>Start small. <br>Build beyond what you <br><em>thought possible.</em></h3>
+                </article>
+              </div>
+            </div>
+          </div>
+          <div class="builder-base" aria-hidden="true"></div>
         </div>
-        <ol class="learning-progression"><li>Understand a concept</li><li>Build a working solution</li><li>Debug a failure</li><li>Handle a new requirement</li></ol>
-        <p class="demo-note">These four interactive examples illustrate loopy's approach. Future learning paths extend into AI and software engineering.</p>
-
-        <details class="lesson-disclosure">
-          <summary>Explore the example lessons</summary>
-        <div class="ask" id="ask" aria-label="Three sample loopy lessons">
-          <div class="ask-pick">
-            <span id="pickLabel" class="sr-only">Sample lessons</span>
-            <div role="tablist" aria-labelledby="pickLabel">
-              <button role="tab" id="pick-money" aria-controls="scene-money" aria-selected="true" data-scene="money">Compound interest</button>
-              <button role="tab" id="pick-circuit" aria-controls="scene-circuit" aria-selected="false" tabindex="-1" data-scene="circuit">Circuits</button>
-              <button role="tab" id="pick-code" aria-controls="scene-code" aria-selected="false" tabindex="-1" data-scene="code">Python</button>
-            </div>
-          </div>
-          <div class="ask-bar">
-            <p id="askQ">Why does money grow faster the longer I leave it invested?</p>
-          </div>
-
-          <div class="lesson-stage">
-            <div class="scene" id="scene-money" role="tabpanel" aria-labelledby="pick-money">
-              <div class="chart-box">
-                <div class="chart" id="chart" aria-hidden="true"></div>
-                <noscript><p>Compound interest adds interest to the original amount and to the interest already earned.</p></noscript>
-                <p class="legend"><span><i class="sw sw-white"></i>Your money plus simple interest</span><span><i class="sw sw-accent"></i>Interest earned on interest</span></p>
-              </div>
-              <div class="controls">
-                <label for="rate">Interest rate <output id="rateOut">8%</output></label>
-                <input type="range" id="rate" min="2" max="15" step="1" value="8">
-                <label for="years">Years invested <output id="yearsOut">20</output></label>
-                <input type="range" id="years" min="5" max="30" step="1" value="20">
-                <p class="readout" id="moneyRead" aria-live="polite"></p>
-              </div>
-            </div>
-
-            <div class="scene" id="scene-circuit" role="tabpanel" aria-labelledby="pick-circuit" hidden>
-              <div class="chart-box">
-                <svg viewBox="0 0 420 230" class="circuit" aria-hidden="true">
-                  <path id="wire" d="M90 44H330a20 20 0 0 1 20 20V166a20 20 0 0 1-20 20H90a20 20 0 0 1-20-20V64a20 20 0 0 1 20-20Z" fill="none" stroke="var(--silver)" stroke-width="3"/>
-                  <rect x="56" y="96" width="28" height="38" fill="var(--panel)"/>
-                  <path d="M52 104h36M60 126h20" stroke="var(--silver)" stroke-width="4" stroke-linecap="round"/>
-                  <rect x="336" y="84" width="28" height="62" fill="var(--panel)"/>
-                  <path d="M350 84l-9 8 18 9-18 9 18 9-18 9 9 9" fill="none" stroke="var(--stone)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-                  <text x="100" y="121">battery</text>
-                  <text x="328" y="121" text-anchor="end">resistor</text>
-                  <g id="charges"></g>
-                </svg>
-              </div>
-              <div class="controls">
-                <label for="volts">Voltage <output id="voltsOut">6 V</output></label>
-                <input type="range" id="volts" min="1" max="12" step="1" value="6">
-                <label for="ohms">Resistance <output id="ohmsOut">3 Ω</output></label>
-                <input type="range" id="ohms" min="1" max="12" step="1" value="3">
-                <p class="readout" id="circuitRead" aria-live="polite"></p>
-              </div>
-            </div>
-
-            <div class="scene scene-code" id="scene-code" role="tabpanel" aria-labelledby="pick-code" hidden>
-              <div class="editor">
-                <div class="gutter" id="gutter" aria-hidden="true">1</div>
-                <div class="code-surface">
-                  <textarea id="code" maxlength="12000" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Lesson code. You can edit it." readonly></textarea>
-                </div>
-              </div>
-              <div class="out" aria-live="polite">
-                <p class="out-label">Output</p>
-                <pre id="out" class="idle">Waiting for the first run.</pre>
-                <div class="loop-says" id="loopSays" hidden>
-                  <img src="assets/loop.png" width="32" height="32" alt="Loop" loading="lazy">
-                  <p id="loopText"></p>
-                </div>
-                <div class="code-actions">
-                  <button class="btn btn-line btn-sm" id="run" disabled>Run</button>
-                  <button class="btn btn-line btn-sm" id="reset" disabled>Reset</button>
-                  <button class="chip" id="breakBtn" data-line="people = 0" disabled>Try people = 0</button>
-                  <button class="chip chip-fix" id="fixBtn" disabled>Add a check</button>
-                </div>
-              </div>
-            </div>
-          </div>
-          <ol class="ask-steps" id="askSteps" aria-label="The explanation, step by step"></ol>
-          <p class="ask-foot">These lessons are prepared examples of the kind of learning loopy is building.</p>
-        </div>
-        </details>
-        <details class="lesson-disclosure">
-          <summary>Try the systems challenge</summary>
-        <form id="systems" class="systems panel" aria-labelledby="systems-title" data-state="steady">
-          <div class="panel-heading">
-            <h3 id="systems-title">Systems under pressure</h3>
-            <span>Illustrative simulation</span>
-          </div>
-          <div class="network">
-            <svg class="network-diagram" viewBox="0 0 540 174" aria-hidden="true" fill="none">
-              <path class="net-wire" data-request-route d="M49 87H239"/>
-              <path class="net-wire" data-request-route data-server-line="1" d="M294 87H325Q344 87 358 71L386 41Q398 28 416 28H473"/>
-              <path class="net-wire" data-request-route data-server-line="2" data-offline d="M294 87H473"/>
-              <path class="net-wire" data-request-route data-server-line="3" data-offline d="M294 87H325Q344 87 358 103L386 133Q398 146 416 146H473"/>
-              <g id="request-dots"></g>
-              <circle class="net-device" cx="37" cy="87" r="13"/>
-              <circle class="net-source" cx="37" cy="87" r="3.4"/>
-              <rect class="net-device net-router" x="239" y="60" width="55" height="54" rx="7"/>
-              <path class="net-glyph" d="M249 87h11m0 0 13-11m-13 11 13 11m-13-11h20"/>
-              <path class="net-port" d="M276 76h3m4 11h2m-9 11h3"/>
-              <g class="net-server" data-server="1">
-                <rect class="net-device" x="473" y="12" width="52" height="32" rx="4"/>
-                <path class="net-glyph" d="M497 25h17m-17 6h12"/>
-                <circle class="net-light" cx="486" cy="28" r="2.8"/>
-              </g>
-              <g class="net-server" data-server="2" data-offline>
-                <rect class="net-device" x="473" y="71" width="52" height="32" rx="4"/>
-                <path class="net-glyph" d="M497 84h17m-17 6h12"/>
-                <circle class="net-light" cx="486" cy="87" r="2.8"/>
-              </g>
-              <g class="net-server" data-server="3" data-offline>
-                <rect class="net-device" x="473" y="130" width="52" height="32" rx="4"/>
-                <path class="net-glyph" d="M497 143h17m-17 6h12"/>
-                <circle class="net-light" cx="486" cy="146" r="2.8"/>
-              </g>
-            </svg>
-            <div class="network-key"><span>Requests</span><span>Load balancer</span><span>Servers</span></div>
-          </div>
-          <dl class="metrics">
-            <div><dt>Capacity</dt><dd id="capacity">800 req/s</dd></div>
-            <div><dt>Response time</dt><dd id="latency">78 ms</dd></div>
-            <div><dt>System load</dt><dd id="load">81%</dd></div>
-          </dl>
-          <fieldset class="system-controls" disabled>
-            <legend class="sr-only">Adjust the system</legend>
-            <div class="slider">
-              <label for="traffic">Traffic <output id="traffic-value" for="traffic">650 req/s</output></label>
-              <input id="traffic" type="range" min="100" max="2500" step="50" value="650">
-            </div>
-            <div>
-              <span id="server-label" class="field-label">Servers</span>
-              <div class="stepper" role="group" aria-labelledby="server-label">
-                <button type="button" id="remove-server" aria-label="Remove a server">−</button>
-                <output id="server-value" aria-live="polite">1</output>
-                <button type="button" id="add-server" aria-label="Add a server">+</button>
-              </div>
-            </div>
-          </fieldset>
-          <div class="system-feedback" role="status" aria-atomic="true">
-            <span class="state-dot" aria-hidden="true"></span>
-            <p id="system-status">Your system is handling the traffic.</p>
-          </div>
-          <div class="system-hint" id="system-hint" hidden>
-            <img src="assets/loop.png" width="32" height="32" loading="lazy" alt="Loop">
-            <p>What could you adjust to bring response time back down?</p>
-          </div>
-          <div class="system-actions">
-            <button type="button" id="challenge" class="btn btn-line btn-sm" disabled>Test a traffic spike <span aria-hidden="true">→</span></button>
-            <button type="reset" id="system-reset" class="text-button" disabled>Reset</button>
-          </div>
-          <noscript><p class="panel-note">Enable JavaScript to change this system. When incoming requests exceed capacity, response time rises.</p></noscript>
-        </form>
-        </details>
-
       </div>
     </section>
 
