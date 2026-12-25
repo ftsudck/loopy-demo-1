@@ -18,10 +18,11 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/loop.png" type="image/png">
   <link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=frontier-5-opportunity">
+  <link rel="stylesheet" href="styles.css?v=frontier-5-cinematic-closing">
   <script defer src="main.js?v=frontier-5-blackbook-portfolio"></script>
   <script defer src="motion.js?v=frontier-5-method-lens"></script>
   <script defer src="waitlist.js?v=frontier-3"></script>
+  <script defer src="closing.js?v=frontier-5-cinematic-closing"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -732,29 +733,36 @@ const total = expenses.reduce(
       </div>
     </section>
 
-    <section class="section vision light" id="vision" aria-labelledby="vision-title">
-      <div class="wrap center">
-        <h2 id="vision-title"><span>More intelligent machines.</span><span>More capable humans.</span></h2>
-        <p class="lead">The future of intelligence shouldn't just be about what our machines can become. It should be about what we can become.</p>
-      </div>
-    </section>
-    <section class="section early-access" id="early-access" aria-labelledby="early-access-title">
-      <div class="wrap center-copy">
-        <h2 id="early-access-title">Become part of what's next.</h2>
-        <p class="lead">A new way to understand, build and develop your capabilities in the age of AI.</p>
-        <form id="early-access-form" method="post" data-endpoint="https://script.google.com/macros/s/AKfycbzinLIsHduhZDIZDnai3VLmf2qdiGReicjgaKDWGKFNTstQYSkHQhhE3fCU2Zi6Z2ZU/exec" novalidate>
-          <div class="early-access-controls">
-            <label class="sr-only" for="early-access-email">Email address</label>
-            <input id="early-access-email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" placeholder="Your email address" aria-describedby="early-access-note early-access-status" required>
-            <button class="btn btn-lime" type="submit" disabled>Join early access</button>
+    <div class="closing" id="vision" tabindex="-1">
+      <div class="closing-stage">
+        <div class="closing-media" aria-hidden="true">
+          <video class="closing-video" autoplay muted loop playsinline preload="none" tabindex="-1" data-src="assets/loopy-closing.mp4" data-webm="assets/loopy-closing.webm"></video>
+        </div>
+        <section class="vision" aria-labelledby="vision-title">
+          <div class="wrap center">
+            <h2 id="vision-title"><span>More intelligent machines.</span><span>More capable humans.</span></h2>
+            <p class="lead">The future of intelligence shouldn't just be about what our machines can become. It should be about what we can become.</p>
           </div>
-          <p class="note" id="early-access-note">Free early access.</p>
-          <p class="preview-note" id="waitlist-preview" hidden>Preview mode. The form tests signup without sending your email.</p>
-          <p id="early-access-status" class="early-access-status" role="status" tabindex="-1"></p>
-          <noscript><p class="note">Enable JavaScript to join the waitlist.</p></noscript>
-        </form>
+        </section>
+        <section class="early-access" id="early-access" aria-labelledby="early-access-title">
+          <div class="wrap center-copy">
+            <h2 id="early-access-title">Become part of what's next.</h2>
+            <form id="early-access-form" method="post" data-endpoint="https://script.google.com/macros/s/AKfycbzinLIsHduhZDIZDnai3VLmf2qdiGReicjgaKDWGKFNTstQYSkHQhhE3fCU2Zi6Z2ZU/exec" novalidate>
+              <div class="early-access-controls">
+                <label class="sr-only" for="early-access-email">Email address</label>
+                <input id="early-access-email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" placeholder="Your email address" aria-describedby="early-access-note early-access-status" required>
+                <button class="btn btn-lime" type="submit" disabled>Join early access</button>
+              </div>
+              <p class="note" id="early-access-note">Free early access.</p>
+              <p class="preview-note" id="waitlist-preview" hidden>Preview mode. The form tests signup without sending your email.</p>
+              <p id="early-access-status" class="early-access-status" role="status" tabindex="-1"></p>
+              <noscript><p class="note">Enable JavaScript to join the waitlist.</p></noscript>
+            </form>
+          </div>
+        </section>
       </div>
-    </section>
+      <span class="closing-signup-anchor" aria-hidden="true"></span>
+    </div>
 
     <section class="principles" id="rules" aria-label="Our principles">
       <div class="wrap">
