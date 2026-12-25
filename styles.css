@@ -750,8 +750,17 @@ input[type="range"] { display: block; width: 100%; min-height: 44px; accent-colo
 .track-shadow { stroke: #4e4d47; stroke-width: 5; opacity: .38; }
 .track-highlight { stroke: var(--silver); stroke-width: 1.15; }
 #stations circle { fill: var(--graphite); stroke: var(--silver); stroke-width: 1.25; }
-#stations text { fill: var(--silver); font: 15px var(--font); }
+#stations text { fill: var(--silver); font: 15px var(--font); transform-box: fill-box; transform-origin: center; }
 #static-signal { fill: var(--lime); }
+#method-lens {
+  position: absolute; inset: 0 auto auto 0; width: 72px; height: 32px;
+  margin: -16px 0 0 -36px; border-radius: 999px; pointer-events: none;
+  border: 1px solid #ffffff25;
+  background:
+    radial-gradient(ellipse at 29% 0%, #ffffff22, transparent 53%),
+    linear-gradient(171deg, #ffffff13, #ffffff02 37%, #ffffff07 76%, #ffffff0c);
+  box-shadow: inset 0 1px 1px #ffffff30, inset 0 -1px 1px #ffffff12, 0 1px 3px #0005;
+}
 #method-signal { position: absolute; top: 0; left: 0; margin: -4px 0 0 -4px; width: 8px; height: 8px; border-radius: 50%; background: var(--lime); pointer-events: none; }
 .loop-stages { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); list-style: none; padding: 0; border-top: 1px solid var(--dark-line); }
 .loop-stages li { padding: 12px 15px 0; }
@@ -760,7 +769,9 @@ input[type="range"] { display: block; width: 100%; min-height: 44px; accent-colo
 .loop-stages strong, .loop-stages span { display: block; }
 .loop-stages strong { color: var(--stone); margin-bottom: 4px; font-weight: 550; }
 .loop-stages span { color: var(--silver); font-size: 14px; }
-.loop-stages [data-active] strong, #stations [data-active] text { color: var(--white); fill: var(--white); }
+#stations [data-active] text { fill: var(--white); scale: 1.15; }
+#stations [data-active] circle { stroke: var(--lime); }
+.loop-stages [data-active] :is(strong, span) { color: var(--white); }
 
 .book-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); gap: clamp(28px, 7vw, 105px); align-items: start; }
 .book-intro .demo-note { margin-top: 18px; }
@@ -879,7 +890,9 @@ input[type="range"] { display: block; width: 100%; min-height: 44px; accent-colo
     animation: record-open 180ms ease-out;
   }
   html:not([data-motion-paused]) .bar i { transition: transform 140ms ease-out; }
-  html:not([data-motion-paused]) :is(#stations text, .loop-stages strong) { transition: color 170ms ease-out, fill 170ms ease-out; }
+  html:not([data-motion-paused]) #stations text { transition: fill 240ms ease-out, scale 260ms ease-out; }
+  html:not([data-motion-paused]) #stations circle { transition: stroke 230ms ease-out; }
+  html:not([data-motion-paused]) .loop-stages :is(strong, span) { transition: color 230ms ease-out; }
 
 }
 

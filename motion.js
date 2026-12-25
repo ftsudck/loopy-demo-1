@@ -142,14 +142,16 @@
     return sync;
   }
 
-  /* The artwork stays fixed. A single HTML signal moves over cached points on top. */
+  /* Keep the lens and dot on the same clock over the fixed artwork. */
   const ribbon = document.getElementById('ribbon');
   const frame = ribbon.parentElement;
   const staticSignal = document.getElementById('static-signal');
   const signal = document.getElementById('method-signal');
+  const lens = document.getElementById('method-lens');
   const rows = [...document.querySelectorAll('.loop-stages li')];
   const markers = [...document.getElementById('stations').children];
   const duration = 18000;
+  const stageLength = 1450;
   const startAt = .125;
   const stageTimes = [startAt, .34, .625, .84, 0].map((position) => ((position - startAt + 1) % 1) * duration);
   // Equal-distance samples of #track, starting and ending at Ask.
@@ -172,11 +174,11 @@
   ];
 
   let timeline;
+  let lensTimeline;
   let visible = false;
   let bounds;
-  let stageTimer;
+  let stageFrame;
   let active = -1;
-  const modulo = (value, cycle) => ((value % cycle) + cycle) % cycle;
 
   function keyframes() {
     const xScale = bounds.width / 840;
@@ -184,6 +186,26 @@
     return curve.map(([x, y]) => ({
       transform: `translate3d(${(x * xScale).toFixed(2)}px, ${(y * yScale).toFixed(2)}px, 0)`
     }));
+  }
+
+  function lensKeyframes() {
+    const frameBox = frame.getBoundingClientRect();
+    return markers.flatMap((marker, index) => {
+      const label = marker.querySelector('text');
+      const box = label.getBoundingClientRect();
+      const size = label.getBBox();
+      const x = box.left + box.width / 2 - frameBox.left;
+      const y = box.top + box.height / 2 - frameBox.top;
+      const width = Math.max(37, size.width * bounds.width / 840 * 1.15 + 18);
+      const height = Math.max(24, size.height * bounds.height / 300 * 1.15 + 10);
+      const transform = `translate3d(${x}px, ${y}px, 0) scale(${width / 72}, ${height / 32})`;
+      const offset = stageTimes[index] / duration;
+      const hold = (stageTimes[index] + stageLength) / duration;
+      const frames = [{ offset, transform }, { offset: hold, transform, easing: 'cubic-bezier(.38, 0, .25, 1)' }];
+      // Ask closes the loop at the same position and scale at which it began.
+      if (index === 0) frames.push({ offset: 1, transform });
+      return frames;
+    }).sort((a, b) => a.offset - b.offset);
   }
 
   function activateStage(index) {
@@ -199,30 +221,45 @@
     }
   }
   function syncStage() {
-    const time = Number(timeline.currentTime) || 0;
-    const stageLength = 1450;
-    activateStage(stageTimes.findIndex((start) => modulo(time - start, duration) < stageLength));
-    const edges = stageTimes.flatMap((start) => [start, start + stageLength]);
-    const next = Math.min(...edges.map((edge) => modulo(edge - time - 1, duration) + 1));
-    stageTimer = setTimeout(syncStage, Math.max(20, next + 8));
+    const time = (Number(timeline.currentTime) || 0) % duration;
+    activateStage(stageTimes.findIndex(start => time >= start && time < start + stageLength));
+    stageFrame = requestAnimationFrame(syncStage);
   }
   function syncSignal() {
-    clearTimeout(stageTimer);
-    if (motionDisabled() || document.hidden || !visible || !bounds?.width) {
-      timeline?.pause();
-      if (motionDisabled()) activateStage(-1);
+    cancelAnimationFrame(stageFrame);
+    const disabled = motionDisabled();
+    lens.hidden = disabled || !timeline;
+    if (disabled || document.hidden || !visible || !bounds?.width) {
+      if (timeline?.playState === 'running') {
+        const time = timeline.currentTime;
+        timeline.pause();
+        lensTimeline.pause();
+        lensTimeline.currentTime = time;
+      }
+      if (disabled) activateStage(-1);
       return;
     }
     if (!timeline) {
-      // Playback moves one HTML layer over the fixed geometry.
-      const frames = keyframes();
       staticSignal.setAttribute('hidden', '');
       signal.hidden = false;
-      timeline = signal.animate(frames, { duration, iterations: Infinity, fill: 'both' });
-    } else {
-      timeline.play();
+      const timing = { duration, iterations: Infinity, fill: 'both' };
+      timeline = new Animation(new KeyframeEffect(signal, keyframes(), timing), document.timeline);
+      lensTimeline = new Animation(new KeyframeEffect(lens, lensKeyframes(), timing), document.timeline);
     }
+    if (timeline.playState !== 'running') {
+      const start = document.timeline.currentTime - (timeline.currentTime ?? 0);
+      timeline.startTime = start;
+      lensTimeline.startTime = start;
+    }
+    lens.hidden = false;
     syncStage();
+  }
+  function refreshSignalGeometry() {
+    if (timeline && bounds?.width) {
+      timeline.effect.setKeyframes(keyframes());
+      lensTimeline.effect.setKeyframes(lensKeyframes());
+    }
+    syncSignal();
   }
   if ('IntersectionObserver' in window && 'ResizeObserver' in window && typeof signal.animate === 'function') {
     new IntersectionObserver(([entry]) => {
@@ -231,9 +268,9 @@
     }).observe(frame);
     new ResizeObserver(([entry]) => {
       bounds = entry.contentRect;
-      if (timeline) timeline.effect.setKeyframes(keyframes());
-      syncSignal();
+      refreshSignalGeometry();
     }).observe(frame);
+    document.fonts?.ready.then(refreshSignalGeometry);
     document.addEventListener('visibilitychange', syncSignal);
   }
 
