@@ -18,8 +18,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/loop.png" type="image/png">
   <link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=frontier-5-product-pacing">
-  <script defer src="main.js?v=frontier-5-product-reveal"></script>
+  <link rel="stylesheet" href="styles.css?v=frontier-5-project-challenge">
+  <script defer src="main.js?v=frontier-5-project-challenge"></script>
   <script defer src="lessons.js?v=frontier-5"></script>
   <script defer src="motion.js?v=frontier-5-living-network"></script>
   <script defer src="waitlist.js?v=frontier-3"></script>
@@ -393,7 +393,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2 id="project-title">What happens when the problem changes?</h2>
-          <p class="lead">Try a real-world challenge and see why understanding matters when the requirements evolve.</p>
+          <p class="lead">You've built your first application. It works. But the real world rarely follows the original plan. Experience how learning on loopy prepares you for what happens next.</p>
         </div>
         <div class="project-workbench" id="cart-demo">
           <div class="cart">
@@ -419,39 +419,66 @@
             </div>
           </div>
           <div class="project-panel">
-            <div class="project-progress" aria-label="Challenge progression"><span data-project-step="0" aria-current="step">Build</span><span data-project-step="1">Adapt</span><span data-project-step="2">Verify</span></div>
-            <div id="project-build">
-              <h3>Start with the working cart.</h3>
-              <p>Change a quantity or test checkout. Then find out what happens when availability changes.</p>
+            <ol class="project-progress" aria-label="Learning progression">
+              <li data-project-step="0" aria-current="step">Ask</li><li data-project-step="1">Try</li><li data-project-step="2">Build</li><li data-project-step="3">Prove</li><li data-project-step="4">Share</li>
+            </ol>
+            <div class="project-stage" id="project-ask">
+              <h3 tabindex="-1">Your first project.</h3>
+              <p>A customer should be able to select available items and pay the correct amount. How would you check that your application works?</p>
+              <button type="button" id="start-project" class="button button-line" disabled>Let's test it. <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="project-stage" id="project-try" hidden>
+              <h3 tabindex="-1">Experiment with your app.</h3>
+              <p>Change a quantity, check the new total, then test checkout.</p>
+              <a class="text-link project-cart-link" href="#cart-demo">Go to the cart <span aria-hidden="true">↑</span></a>
               <button type="button" id="change-requirement" class="button button-line" disabled>Change the requirement <span aria-hidden="true">→</span></button>
             </div>
-            <div id="project-adapt" hidden>
-              <h3>Garlic bread is unavailable.</h3>
-              <p>The customer already added it to the cart. How should the application respond?</p>
+            <div class="project-stage" id="project-build" hidden>
+              <h3 tabindex="-1">The problem changed.</h3>
+              <p>Garlic bread has gone out of stock, but it's already in the customer's cart. What should your application do?</p>
               <fieldset id="cart-decisions">
                 <legend class="sr-only">Choose how to handle an unavailable item</legend>
+                <label><input type="radio" name="cart-decision" value="ignore"> Keep the original order</label>
                 <label><input type="radio" name="cart-decision" value="cancel"> Cancel the entire order</label>
                 <label><input type="radio" name="cart-decision" value="adapt"> Notify the customer and ask before removing the item</label>
-                <label><input type="radio" name="cart-decision" value="ignore"> Continue processing the order as it is</label>
               </fieldset>
-              <button type="button" class="button button-lime" id="confirm-cart" hidden>Confirm removal and recalculate</button>
+              <button type="button" class="button button-lime" id="confirm-cart" hidden>Simulate customer confirmation</button>
             </div>
             <div id="project-verify" hidden>
-              <h3>Test the adapted cart.</h3>
-              <p>Change a quantity, change availability or test checkout again. Restoring availability lets you add the item again.</p>
+              <div class="project-stage" id="project-prove" hidden>
+                <h3 tabindex="-1">You've adapted it. Now prove it.</h3>
+                <p>Change availability or quantities, then test checkout again.</p>
+                <a class="text-link project-cart-link" href="#test-checkout">Go to checkout <span aria-hidden="true">↑</span></a>
+              </div>
+              <div class="project-stage" id="project-share" hidden>
+                <h3 tabindex="-1">You didn't just complete a task. You adapted a solution.</h3>
+                <ul class="project-evidence" aria-label="Evidence from this session">
+                  <li>Identified that garlic bread became unavailable.</li>
+                  <li>Chose to notify the customer and confirmed removal.</li>
+                  <li id="project-preserved">Preserved the available items.</li>
+                  <li>Recalculated the order using the updated cart.</li>
+                  <li id="project-test-evidence"></li>
+                </ul>
+                <details class="project-reflection" id="project-reflection">
+                  <summary>Explain your decision</summary>
+                  <label for="project-explanation">Why check availability before checkout?</label>
+                  <select id="project-explanation">
+                    <option value="">Choose an explanation</option>
+                    <option value="available">So customers pay only for items they can receive.</option>
+                    <option value="unchanged">So the original total stays the same.</option>
+                  </select>
+                  <p id="project-reflection-result" role="status"></p>
+                </details>
+              </div>
               <div class="stock-controls" aria-label="Test item availability">
                 <button type="button" data-stock="pizza" aria-pressed="false">Margherita pizza</button>
                 <button type="button" data-stock="bread" aria-pressed="true">Garlic bread</button>
                 <button type="button" data-stock="coffee" aria-pressed="false">Cold coffee</button>
               </div>
-              <details class="project-reflection">
-                <summary>Why recalculate before checkout?</summary>
-                <p>The earlier total included an item the kitchen could no longer provide. Recalculating from current quantities and stock keeps the amount due consistent with what can be ordered.</p>
-              </details>
             </div>
             <p id="project-feedback" class="project-feedback" role="status"></p>
             <div class="project-tools">
-              <details><summary>Guided hint from Loop</summary><div class="loop-note"><img src="assets/loop.png" width="34" height="34" alt=""><p>Try preserving the items that are still available. Check what the customer sees before confirming the new total.</p></div></details>
+              <details id="project-hint"><summary>Ask Loop for a hint.</summary><div class="loop-note"><img src="assets/loop.png" width="34" height="34" alt=""><div><p id="project-hint-text">Start with what the customer should be able to put in the cart.</p><small>Guided hint for this example</small></div></div></details>
               <button type="button" id="reset-cart" class="text-button" disabled>Reset example</button>
             </div>
             <noscript><p>Enable JavaScript to test the cart. With one of each item, removing garlic bread changes the order from ₹577 to ₹428.</p></noscript>

@@ -111,11 +111,20 @@
   const stockControls = [...document.querySelectorAll('[data-stock]')];
   const cartItems = $('#cart-items');
   const stages = [...document.querySelectorAll('[data-project-step]')];
-  const panels = [$('#project-build'), $('#project-adapt'), $('#project-verify')];
+  const panels = ['ask', 'try', 'build', 'prove', 'share'].map((step) => $('#project-' + step));
+  const [ASK, TRY, BUILD, PROVE, SHARE] = panels.keys();
+  const hints = [
+    'Start with what the customer should be able to put in the cart.',
+    'Change one quantity and compare the new total with the price of that item.',
+    'Can you preserve the items that are still available instead of cancelling the entire order?',
+    'Check whether the final total contains anything the customer cannot receive.',
+    'Think about what the customer should see before agreeing to a new total.'
+  ];
   const prices = { pizza: 299, bread: 149, coffee: 129 };
   const names = { pizza: 'Margherita pizza', bread: 'Garlic bread', coffee: 'Cold coffee' };
-  const newCart = () => ({ phase: 0, decision: '', quantities: { pizza: 1, bread: 1, coffee: 1 }, unavailable: new Set() });
+  const newCart = () => ({ phase: ASK, decision: '', preserved: false, quantities: { pizza: 1, bread: 1, coffee: 1 }, unavailable: new Set() });
   let cart = newCart();
+  const startProject = $('#start-project');
   const changeRequirement = $('#change-requirement');
   const confirmCart = $('#confirm-cart');
   const checkout = $('#test-checkout');
@@ -137,16 +146,35 @@
   });
   setText($('#product-preview-total'), rupees.format(total()));
 
+  const cartTotal = $('#cart-total');
+  const explanation = $('#project-explanation');
+  const reflectionResult = $('#project-reflection-result');
+  const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+
+  function emphasize(element) {
+    if (motionPreference.matches || document.documentElement.hasAttribute('data-motion-paused') || !element.animate) return;
+    element.getAnimations().forEach(animation => animation.cancel());
+    element.animate([{ opacity: .65, transform: 'translateY(3px)' }, { opacity: 1, transform: 'none' }], {
+      duration: 190, easing: 'ease-out'
+    });
+  }
+
+  function updateValue(element, text) {
+    if (element.textContent === text) return;
+    setText(element, text);
+    emphasize(element);
+  }
+
   function drawCart() {
-    const cancelled = cart.phase === 1 && cart.decision === 'cancel';
+    const cancelled = cart.phase === BUILD && cart.decision === 'cancel';
     rows.forEach((row) => {
       const { item } = row.dataset;
       const quantity = cart.quantities[item];
       const unavailable = cart.unavailable.has(item);
       row.toggleAttribute('data-unavailable', unavailable);
       row.querySelector('.item-status').hidden = !unavailable;
-      setText(row.querySelector('output'), String(quantity));
-      const locked = cart.phase === 1 || unavailable;
+      updateValue(row.querySelector('output'), String(quantity));
+      const locked = cart.phase === ASK || cart.phase === BUILD || unavailable;
       row.querySelector('[data-quantity="-1"]').disabled = locked || quantity === 0;
       row.querySelector('[data-quantity="1"]').disabled = locked || quantity === 9;
     });
@@ -159,87 +187,144 @@
     stages.forEach((stage, index) => {
       if (index === cart.phase) stage.setAttribute('aria-current', 'step');
       else stage.removeAttribute('aria-current');
+      stage.toggleAttribute('data-complete', index < cart.phase);
     });
     panels.forEach((panel, index) => { panel.hidden = index !== cart.phase; });
-    confirmCart.hidden = cart.phase !== 1 || cart.decision !== 'adapt';
-    setText($('#cart-total-label'), cancelled ? 'Cancelled order' : cart.phase === 1 ? 'Original total' : 'Order total');
-    setText($('#cart-total'), cancelled ? rupees.format(0) : rupees.format(total()));
+    $('#project-verify').hidden = cart.phase < PROVE;
+    checkout.disabled = cart.phase === ASK;
+    confirmCart.hidden = cart.phase !== BUILD || cart.decision !== 'adapt';
+    setText($('#project-hint-text'), hints[cart.phase]);
+    setText($('#cart-total-label'), cancelled ? 'Cancelled order' : cart.phase === BUILD ? 'Original total' : 'Order total');
+    updateValue(cartTotal, rupees.format(cancelled ? 0 : total()));
     setText(checkoutResult, '');
   }
+
   function setProjectFeedback(message, positive = false) {
     projectFeedback.toggleAttribute('data-success', positive);
-    setText(projectFeedback, message);
+    if (projectFeedback.textContent !== message) {
+      setText(projectFeedback, message);
+      if (message) emphasize(projectFeedback);
+    }
   }
 
+  function focusStage() {
+    panels[cart.phase].querySelector('h3').focus();
+  }
+
+  function invalidateVerification() {
+    if (cart.phase !== SHARE) return false;
+    cart.phase = PROVE;
+    explanation.value = '';
+    setText(reflectionResult, '');
+    $('#project-reflection').open = false;
+    return true;
+  }
+
+  startProject.addEventListener('click', () => {
+    cart.phase = TRY;
+    drawCart();
+    focusStage();
+  });
   cartItems.addEventListener('click', (event) => {
     const button = event.target.closest('[data-quantity]');
     if (!button || button.disabled) return;
     const item = button.closest('[data-item]').dataset.item;
     cart.quantities[item] += Number(button.dataset.quantity);
+    const needsTest = invalidateVerification();
     drawCart();
+    setProjectFeedback(needsTest ? 'The cart changed. Test checkout again.' : '');
+    setText(checkoutResult, names[item] + ' quantity: ' + cart.quantities[item] + '. Order total: ' + rupees.format(total()) + '.');
     if (button.disabled) button.parentElement.querySelector('button:not(:disabled)').focus();
   });
   changeRequirement.addEventListener('click', () => {
     const addedForTest = cart.quantities.bread === 0;
     if (addedForTest) cart.quantities.bread = 1;
     cart.unavailable.add('bread');
-    cart.phase = 1;
+    cart.phase = BUILD;
     drawCart();
+    focusStage();
     setProjectFeedback(addedForTest
-      ? 'Garlic bread was added to this test cart before availability changed.'
-      : 'The total still includes an item the kitchen cannot provide.');
-    decisions.querySelector('input').focus({ preventScroll: true });
+      ? 'For this scenario, one garlic bread was put back in the cart before it went out of stock.'
+      : 'The original total still includes an item the kitchen cannot provide.');
   });
   decisions.addEventListener('change', (event) => {
     cart.decision = event.target.value;
     drawCart();
     const consequences = {
-      cancel: 'Checkout stops. The customer also loses the items that the kitchen can still provide. Try another decision to preserve the rest of the order.',
-      adapt: 'Tell the customer that garlic bread is unavailable. Confirm the removal to keep the available items and calculate the new total.',
-      ignore: 'The original total still charges for an unavailable item. The test checkout rejects the order and the customer needs to try again.'
+      cancel: 'Checkout stops. The customer also loses the items the kitchen can still provide. You can try a different response.',
+      adapt: 'The customer has been told that garlic bread is unavailable. Simulate their confirmation to remove it and recalculate.',
+      ignore: 'The original total still charges for an unavailable item. Try checkout to see what happens.'
     };
     setProjectFeedback(consequences[cart.decision]);
   });
   confirmCart.addEventListener('click', () => {
+    cart.preserved = Object.keys(cart.quantities).some(item => cart.quantities[item] > 0 && !cart.unavailable.has(item));
     for (const item of cart.unavailable) cart.quantities[item] = 0;
-    cart.phase = 2;
+    cart.phase = PROVE;
     drawCart();
-    setProjectFeedback('Garlic bread was removed with confirmation. The updated total is ' + rupees.format(total()) + '.', true);
-    stockControls[0].focus({ preventScroll: true });
+    focusStage();
+    setProjectFeedback('Customer confirmed removal. The updated total is ' + rupees.format(total()) + '.');
   });
   stockControls.forEach((button) => {
     button.addEventListener('click', () => {
       const item = button.dataset.stock;
       const restored = cart.unavailable.delete(item);
+      const removed = !restored && cart.quantities[item] > 0;
       if (!restored) {
         cart.unavailable.add(item);
         cart.quantities[item] = 0;
       }
+      const needsTest = invalidateVerification();
       drawCart();
-      setProjectFeedback(names[item] + (restored ? ' is available to add again.' : ' is unavailable and has been removed.')
-        + ' The current total is ' + rupees.format(total()) + '.', true);
+      setProjectFeedback(names[item] + (restored ? ' is available to add again.' : removed
+        ? ' is unavailable and was removed from the cart.' : ' is now unavailable.')
+        + ' Current total: ' + rupees.format(total()) + '.' + (needsTest ? ' Test checkout again.' : ''));
     });
   });
   checkout.addEventListener('click', () => {
+    const amount = total();
     let result;
-    if (cart.phase === 1) {
-      result = cart.decision === 'cancel'
-        ? 'Checkout stopped because the entire order was cancelled.'
-        : 'Checkout stopped because the cart still contains unavailable garlic bread.';
-    } else if (total() === 0) {
+    if (cart.phase === BUILD && cart.decision === 'cancel') {
+      result = 'Checkout stopped because the entire order was cancelled.';
+    } else if ([...cart.unavailable].some(item => cart.quantities[item] > 0)) {
+      result = 'Checkout stopped because the cart still contains unavailable garlic bread.';
+    } else if (amount === 0) {
       result = 'The cart is empty. Add an available item before checkout.';
+    } else if (cart.phase === TRY) {
+      result = 'Checkout passed for this test. The customer pays ' + rupees.format(amount) + '.';
     } else {
-      result = 'Simulation passed. The amount due is ' + rupees.format(total()) + '.';
+      const firstVerification = cart.phase === PROVE;
+      cart.phase = SHARE;
+      $('#project-preserved').hidden = !cart.preserved;
+      setText($('#project-test-evidence'), 'Tested checkout with an amount due of ' + rupees.format(amount) + '.');
+      drawCart();
+      result = 'Checkout passed for this test. The customer pays ' + rupees.format(amount) + '.';
+      if (firstVerification) focusStage();
+      setProjectFeedback('Checkout passed for the current cart. Review the evidence from this test.', true);
     }
     setText(checkoutResult, result);
+    emphasize(checkoutResult);
+  });
+  explanation.addEventListener('change', () => {
+    const responses = {
+      available: 'Right. The amount due needs to reflect the items the customer can actually receive.',
+      unchanged: 'The original amount can include items the customer can no longer receive. Try the other explanation.'
+    };
+    setText(reflectionResult, responses[explanation.value] || '');
   });
   reset.addEventListener('click', () => {
     cart = newCart();
     decisions.querySelectorAll('input').forEach((input) => { input.checked = false; });
+    explanation.value = '';
+    setText(reflectionResult, '');
+    setText($('#project-test-evidence'), '');
+    $('#project-reflection').open = false;
+    $('#project-hint').open = false;
     drawCart();
+    focusStage();
     setProjectFeedback('The test cart was reset.');
   });
-  [changeRequirement, checkout, reset].forEach((button) => { button.disabled = false; });
+  [startProject, changeRequirement, reset].forEach((button) => { button.disabled = false; });
   drawCart();
 
 })();
