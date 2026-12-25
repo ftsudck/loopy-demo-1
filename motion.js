@@ -237,16 +237,24 @@
     document.addEventListener('visibilitychange', syncSignal);
   }
 
-  /* A viewport fallback supplies progress states when CSS view timelines are unavailable. */
-  if (!CSS.supports('animation-timeline: view()') && 'IntersectionObserver' in window) {
-    root.setAttribute('data-scroll-fallback', '');
-    const keepEmphasis = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) entry.target.setAttribute('data-passed', '');
-        else if (entry.boundingClientRect.top > (entry.rootBounds?.bottom ?? innerHeight)) entry.target.removeAttribute('data-passed');
-      });
-    }, { rootMargin: '0px 0px -35% 0px' });
-    document.querySelectorAll('.network-art').forEach((element) => keepEmphasis.observe(element));
+  /* CSS phases stay in place while the artwork is offscreen or the tab is hidden. */
+  const network = document.querySelector('.network-art');
+  if (network && 'IntersectionObserver' in window) {
+    let networkVisible = false;
+    network.querySelectorAll('.why-nodes circle').forEach((node, index) => {
+      node.style.setProperty('--node-cycle', (4.3 + (index * 7 % 29) / 10) + 's');
+      node.style.setProperty('--node-phase', -(index * 13 % 47) / 10 + 's');
+    });
+    function syncNetwork() {
+      network.toggleAttribute('data-network-active', networkVisible && !document.hidden);
+    }
+    new IntersectionObserver(([entry]) => {
+      networkVisible = entry.isIntersecting;
+      syncNetwork();
+    }).observe(network);
+    document.addEventListener('visibilitychange', syncNetwork);
+    network.setAttribute('data-network-ready', '');
+    root.setAttribute('data-network-motion', '');
   }
   function updatePreference() {
     root.toggleAttribute('data-motion-paused', motionDisabled());

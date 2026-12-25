@@ -342,12 +342,104 @@ code, pre { font-family: var(--mono); font-size: 13px; }
 .why-grid .lead { max-width: 480px; }
 .origin-note { margin-top: 28px; color: #493c28; font-weight: 500; }
 .network-art { position: relative; min-width: 0; }
-.network-links { position: absolute; inset: 0; pointer-events: none; }
 .network-art svg { width: 100%; }
 .why-lines { stroke: #897e6b; stroke-width: 1; }
 .why-accent { stroke: #92774e; stroke-width: 1.5; }
 .why-nodes circle { fill: #c6b79d; stroke: #665a46; stroke-width: 1.3; }
 .why-core { fill: #626900; }
+
+@media (min-width: 901px) {
+  .network-art { transform: scale(1.23); }
+}
+@media (min-width: 1100px) {
+  #why-title span { display: block; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion-paused]) .network-art[data-network-ready] :is(.why-branch, .why-nodes circle) {
+    animation-play-state: paused;
+  }
+  html:not([data-motion-paused]) .network-art[data-network-active] :is(.why-branch, .why-nodes circle) {
+    animation-play-state: running;
+  }
+  html:not([data-motion-paused]) .network-art[data-network-ready] .why-branch {
+    stroke-dasharray: 100 100;
+    stroke-linecap: round;
+    animation-name: why-grow;
+    animation-duration: var(--cycle);
+    animation-delay: var(--phase);
+    animation-timing-function: cubic-bezier(.42, 0, .35, 1);
+    animation-iteration-count: infinite;
+  }
+  html:not([data-motion-paused]) .network-art[data-network-ready] .why-nodes circle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation-name: why-breathe;
+    animation-duration: var(--node-cycle);
+    animation-delay: var(--node-phase);
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+
+  @supports (animation-timeline: view()) and (animation-range: contain 0% contain 100%) and (view-timeline-inset: 1px 0) {
+    html[data-network-motion]:not([data-motion-paused]) #why {
+      view-timeline: --why-reveal block;
+    }
+    #why-title span:nth-child(1) { --reveal-start: 0%; --reveal-end: 22%; }
+    #why-title span:nth-child(2) { --reveal-start: 12%; --reveal-end: 34%; }
+    #why-title span:nth-child(3) { --reveal-start: 24%; --reveal-end: 46%; }
+    #why-title span:nth-child(4) { --reveal-start: 36%; --reveal-end: 58%; }
+    #why .lead { --reveal-start: 56%; --reveal-end: 79%; }
+    #why .origin-note { --reveal-start: 79%; --reveal-end: 94%; }
+
+    html[data-network-motion]:not([data-motion-paused]) #why :is(h2 span, .lead, .origin-note) {
+      animation: why-copy linear both;
+      animation-timeline: --why-reveal;
+      animation-range: entry var(--reveal-start) entry var(--reveal-end);
+    }
+    /* Inline phrases can wrap naturally on smaller screens. */
+    html[data-network-motion]:not([data-motion-paused]) #why h2 span { animation-name: why-phrase; }
+
+    @media (min-width: 1100px) and (min-height: 680px) and (pointer: fine) {
+      html[data-network-motion]:not([data-motion-paused]) #why {
+        min-height: 195svh;
+        padding-block: 0;
+        view-timeline-inset: var(--header) 0px;
+      }
+      html[data-network-motion]:not([data-motion-paused]) #why .why-grid {
+        position: sticky;
+        top: var(--header);
+        min-height: calc(100svh - var(--header));
+        padding-block: 24px;
+      }
+      /* The contain range starts when the stage pins and ends when it releases. */
+      html[data-network-motion]:not([data-motion-paused]) #why :is(h2 span, .lead, .origin-note) {
+        animation-range: contain var(--reveal-start) contain var(--reveal-end);
+      }
+      html[data-network-motion]:not([data-motion-paused]) #why h2 span { animation-name: why-focus; }
+    }
+  }
+}
+
+@keyframes why-grow {
+  0%, 100% { stroke-dashoffset: 98; }
+  46%, 57% { stroke-dashoffset: 0; }
+  93% { stroke-dashoffset: 98; }
+}
+@keyframes why-breathe {
+  0%, 100% { transform: scale(.95); }
+  48% { transform: scale(1.09); }
+}
+@keyframes why-copy {
+  from { transform: translateY(14px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes why-phrase { from { opacity: 0; } to { opacity: 1; } }
+@keyframes why-focus {
+  0% { transform: translateY(16px); opacity: 0; filter: blur(3px); }
+  70% { filter: blur(0); }
+  100% { transform: translateY(0); opacity: 1; }
+}
 
 .introduction { background: #111110; }
 .learning-workspace { display: grid; grid-template-columns: minmax(210px, .48fr) minmax(0, 1fr); border: 1px solid var(--dark-line); border-radius: 12px; background: var(--graphite); }
@@ -631,17 +723,6 @@ input[type="range"] { display: block; width: 100%; min-height: 44px; accent-colo
   html:not([data-motion-paused]) .bar i { transition: transform 140ms ease-out; }
   html:not([data-motion-paused]) :is(#stations text, .loop-stages strong) { transition: color 170ms ease-out, fill 170ms ease-out; }
 
-  @supports (animation-timeline: view()) {
-    html:not([data-motion-paused]) .network-links {
-      animation: connect-nodes linear both;
-      animation-timeline: view(block);
-      animation-range: entry 18% cover 48%;
-    }
-  }
-
-  html[data-scroll-fallback]:not([data-motion-paused]) .network-art:not([data-passed]) .network-links { opacity: .27; }
-  html[data-scroll-fallback]:not([data-motion-paused]) .network-links { transition: opacity 160ms ease-out; }
 }
 
-@keyframes connect-nodes { from { opacity: .25; } to { opacity: 1; } }
 @keyframes record-open { from { opacity: .68; } to { opacity: 1; } }
