@@ -127,6 +127,16 @@
   function total() {
     return Object.entries(cart.quantities).reduce((sum, [item, quantity]) => sum + prices[item] * quantity, 0);
   }
+  // Use the challenge's starting cart for the product preview.
+  const productPreview = $('#learn');
+  productPreview.querySelectorAll('[data-preview-name]').forEach((label) => {
+    setText(label, names[label.dataset.previewName]);
+  });
+  productPreview.querySelectorAll('[data-preview-price]').forEach((label) => {
+    setText(label, rupees.format(prices[label.dataset.previewPrice]));
+  });
+  setText($('#product-preview-total'), rupees.format(total()));
+
   function drawCart() {
     const cancelled = cart.phase === 1 && cart.decision === 'cancel';
     rows.forEach((row) => {

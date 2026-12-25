@@ -18,8 +18,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/loop.png" type="image/png">
   <link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=frontier-5-network-reveal">
-  <script defer src="main.js?v=frontier-5-envelope-grid"></script>
+  <link rel="stylesheet" href="styles.css?v=frontier-5-product-pacing">
+  <script defer src="main.js?v=frontier-5-product-reveal"></script>
   <script defer src="lessons.js?v=frontier-5"></script>
   <script defer src="motion.js?v=frontier-5-living-network"></script>
   <script defer src="waitlist.js?v=frontier-3"></script>
@@ -332,29 +332,59 @@
     </section>
 
     <section class="section introduction" id="learn" aria-labelledby="learn-title">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="learn-title">Learn to build in a world that never stops changing.</h2>
-          <p class="lead">We're building loopy as an interactive learning environment. Work on real projects, solve problems as the requirements change, and learn to think independently alongside AI.</p>
-        </div>
-        <div class="learning-workspace">
-          <div class="workspace-steps">
-            <p class="small-label">Illustrative project path</p>
-            <ol>
-              <li>Learn a concept</li><li>Apply it to a real project</li><li>Encounter a problem</li><li>Test and improve the solution</li><li>Explain what you learned</li><li>Apply it in the next challenge</li>
-            </ol>
+      <div class="wrap product-heading">
+        <h2 id="learn-title"><span>Learn by building.</span> <span>Grow by adapting.</span></h2>
+        <p class="lead">Learn through interactive lessons, build real-world applications, and develop the ability to adapt when the problem changes — with AI by your side.</p>
+      </div>
+
+      <div class="product-runway">
+        <div class="product-stage">
+          <div class="wrap product-cards">
+            <article class="product-card product-learn light">
+              <h3>Learn.</h3>
+              <p class="product-statement">Understand how things work.</p>
+              <div class="product-concept">
+                <div class="product-concept-head"><span>Cart logic</span><small data-preview-name="pizza">Margherita pizza</small></div>
+                <dl class="product-equation">
+                  <div><dt>Price</dt><dd data-preview-price="pizza">₹299</dd></div>
+                  <div><dt>Quantity</dt><dd>1</dd></div>
+                  <div><dt>Item total</dt><dd data-preview-price="pizza">₹299</dd></div>
+                </dl>
+                <div class="product-gate"><span><strong>Available?</strong><small>Yes · Include in the order</small></span></div>
+              </div>
+            </article>
+
+            <article class="product-card product-build">
+              <h3>Build.</h3>
+              <p class="product-statement">Turn what you know into something real.</p>
+              <div class="product-receipt">
+                <div class="product-receipt-head"><strong>Your cart</strong><span>Food-ordering app</span></div>
+                <ul>
+                  <li><span data-preview-name="pizza">Margherita pizza</span><span data-preview-price="pizza">₹299</span></li>
+                  <li><span data-preview-name="bread">Garlic bread</span><span data-preview-price="bread">₹149</span></li>
+                  <li><span data-preview-name="coffee">Cold coffee</span><span data-preview-price="coffee">₹129</span></li>
+                </ul>
+                <div class="product-total"><span>Order total</span><strong id="product-preview-total">₹577</strong></div>
+              </div>
+            </article>
+
+            <article class="product-card product-adapt light">
+              <h3>Adapt.</h3>
+              <p class="product-statement">Learn to respond when things change.</p>
+              <div class="product-change">
+                <div class="product-change-head"><span>Already in the cart</span><span>Qty 1</span></div>
+                <div class="product-changed-item">
+                  <div><strong data-preview-name="bread">Garlic bread</strong><small data-preview-price="bread">₹149</small></div>
+                  <span class="product-stock">Unavailable</span>
+                </div>
+                <p>What should your application do now?</p>
+              </div>
+            </article>
           </div>
-          <article class="workspace-content">
-            <div class="workspace-heading"><span>Current project</span><span>Application behavior</span></div>
-            <h3>Build a food-ordering app.</h3>
-            <p>Start with a cart that totals an order. Then test how it behaves when availability changes after the customer has added an item.</p>
-            <div class="workspace-objectives">
-              <div><span>Concept</span><strong>Working with changing state</strong></div>
-              <div><span>Test</span><strong>An item goes out of stock</strong></div>
-            </div>
-            <div class="loop-note"><img src="assets/loop.png" width="36" height="36" alt="Loop"><p>Ask AI why the total changes, then test the explanation by changing an item in the cart.</p></div>
+          <div class="wrap product-invitation">
+            <p>See what happens when the problem changes.</p>
             <a class="text-link" href="#project">Try the project challenge <span aria-hidden="true">↘</span></a>
-          </article>
+          </div>
         </div>
       </div>
     </section>
