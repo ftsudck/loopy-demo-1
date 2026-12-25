@@ -47,75 +47,64 @@
   });
 
   /* Capability gap */
-  const bill = $('#bill-lab');
-  const fewer = $('#bill-fewer');
-  const more = $('#bill-more');
-  const empty = $('#bill-empty');
-  const billChoices = $('#bill-choices');
-  const billBasic = $('#bill-basic');
-  const billReasoned = $('#bill-reasoned');
-  const billBasicDetail = $('#bill-basic-detail');
-  const billReasonDetail = $('#bill-reasoned-detail');
-  const billCode = $('#bill-code');
-  const billLive = $('#bill-live');
-  let people = 3;
-  let rule = '';
-  let sawEmpty = false;
+  const experiment = $('#spam-experiment');
+  const inbox = $('#spam-inbox');
+  const decision = $('#spam-decision');
+  const outcome = $('#spam-outcome');
+  const modelButtons = [...decision.querySelectorAll('[data-model]')];
+  const revealSpam = $('#spam-reveal');
+  const compareModels = $('#spam-compare');
+  const missed = [16, 39, 52, 67, 94];
+  const grid = $('#spam-messages');
+  const envelope = $('#spam-envelope').content.firstElementChild;
+  const messages = document.createDocumentFragment();
 
-  function drawBill(announce = true) {
-    const valid = people > 0;
-    const share = valid ? rupees.format(900 / people) + ' per person' : 'No valid share';
-    setText($('#bill-people'), String(people));
-    fewer.disabled = !valid;
-    more.disabled = people === 9;
-    empty.disabled = !valid;
-    billChoices.hidden = !sawEmpty;
-    bill.toggleAttribute('data-empty', !valid);
-    bill.toggleAttribute('data-guarded', rule === 'guard');
-
-    setText(billBasic, share);
-    setText(billBasicDetail, valid
-      ? 'The total divided by the number of people.'
-      : 'Dividing ₹900 by zero cannot produce a valid amount.');
-    let result = share;
-    let explanation = valid
-      ? 'Both approaches give the same result for this group size.'
-      : 'Choose how the application should handle the empty group.';
-    let code = 'share = total / people';
-    if (rule === 'guard') {
-      if (!valid) result = 'Add at least one person';
-      explanation = 'The application checks the group size before it divides.';
-      code = 'if people == 0:\n    show("Add at least one person")\nelse:\n    share = total / people';
-    } else if (rule === 'divide') {
-      explanation = valid ? 'This calculation works for a group with at least one person.'
-        : 'Continuing the same calculation still divides by zero.';
-    } else if (rule === 'zero') {
-      if (!valid) result = '₹0 displayed';
-      explanation = 'A zero amount for an empty group can look like a completed split. The ₹900 bill still needs to be shared.';
-      code = 'share = total / people if people else 0';
+  for (let index = 0; index < 100; index++) {
+    const email = envelope.cloneNode(true);
+    const missedIndex = missed.indexOf(index);
+    if (missedIndex !== -1) {
+      email.classList.add('gap-missed');
+      email.style.setProperty('--mark-order', missedIndex);
     }
-    setText(billReasoned, result);
-    setText(billReasonDetail, explanation);
-    setText(billCode, code);
-    if (announce) setText(billLive, people + ' people. Getting an answer: ' + share + '. Understanding the answer: ' + result + '. ' + explanation);
+    messages.append(email);
+  }
+  grid.append(messages);
+
+  function showSpamStage(stage, heading) {
+    const intro = stage === 'intro';
+    const comparing = stage === 'decision';
+    experiment.dataset.stage = stage;
+    inbox.inert = comparing;
+    decision.inert = !comparing;
+    $('#spam-intro').inert = !intro;
+    $('#spam-evidence').inert = intro;
+    revealSpam.hidden = !intro;
+    compareModels.hidden = intro;
+    setText($('#spam-caption'), intro ? '100 test emails' : '95 genuine emails · 5 missed spam emails with heavier outlines');
+    grid.setAttribute('aria-label', intro ? '100 test emails' : 'Of 100 test emails, 95 are genuine. The five with heavier outlines are missed spam.');
+    heading.focus();
   }
 
-  function setPeople(value) {
-    people = value;
-    sawEmpty ||= people === 0;
-    drawBill();
-    if (people === 0) billChoices.querySelector('input').focus({ preventScroll: true });
-    if (people === 9 && document.activeElement === more) fewer.focus();
-  }
-  fewer.addEventListener('click', () => setPeople(people - 1));
-  more.addEventListener('click', () => setPeople(people + 1));
-  empty.addEventListener('click', () => setPeople(0));
-  billChoices.addEventListener('change', (event) => {
-    rule = event.target.value;
-    drawBill();
+  revealSpam.addEventListener('click', () => showSpamStage('evidence', $('#spam-result')));
+  compareModels.addEventListener('click', () => showSpamStage('decision', $('#spam-decision-title')));
+  modelButtons.forEach(button => button.addEventListener('click', () => {
+    modelButtons.forEach(model => model.setAttribute('aria-pressed', String(model === button)));
+    outcome.inert = false;
+    const feedback = button.dataset.model === 'a'
+      ? "Higher accuracy doesn't help if the system fails at the job you need it to do."
+      : 'You looked beyond the number. This AI catches more spam, but it also flags some genuine emails.';
+    setText($('#spam-feedback'), feedback);
+    setText($('#spam-live'), feedback + ' Which mistake matters more depends on your goal. Getting an answer is easy. Knowing what to do with it is capability.');
+  }));
+  $('#spam-replay').addEventListener('click', () => {
+    outcome.inert = true;
+    setText($('#spam-feedback'), '');
+    setText($('#spam-live'), '');
+    modelButtons.forEach(button => button.setAttribute('aria-pressed', 'false'));
+    showSpamStage('intro', $('#spam-question'));
   });
-  bill.querySelector('.bill-inputs').disabled = false;
-  drawBill(false);
+  experiment.querySelector('details').open = false;
+  $('#spam-stages').hidden = false;
 
   /* Food-ordering challenge */
   const rows = [...document.querySelectorAll('[data-item]')];

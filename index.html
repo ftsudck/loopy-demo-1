@@ -18,8 +18,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/loop.png" type="image/png">
   <link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=frontier-5-opening">
-  <script defer src="main.js?v=frontier-5"></script>
+  <link rel="stylesheet" href="styles.css?v=frontier-5-envelope-grid">
+  <script defer src="main.js?v=frontier-5-envelope-grid"></script>
   <script defer src="lessons.js?v=frontier-5"></script>
   <script defer src="motion.js?v=frontier-5-opening"></script>
   <script defer src="waitlist.js?v=frontier-3"></script>
@@ -216,47 +216,71 @@
       <div class="wrap">
         <div class="section-head gap-head">
           <h2 id="gap-title">Having the answer isn't the same as understanding the problem.</h2>
-          <p class="lead">AI can generate solutions in seconds. Understanding them, evaluating them and adapting them to new situations still requires human judgment.</p>
+          <p class="lead">AI can give us answers in seconds. But knowing whether an answer is useful, what it leaves out and how to act on it requires something more: human judgment.</p>
         </div>
-        <div class="bill-lab" id="bill-lab">
-          <div class="bill-controls">
-            <div><h3>Split a ₹900 bill</h3><p>Change the group size to test the same calculation.</p></div>
-            <fieldset class="bill-inputs" disabled>
-              <legend class="sr-only">Number of people</legend>
-              <div class="stepper" role="group" aria-label="Number of people">
-                <button type="button" id="bill-fewer" aria-label="Remove a person">−</button>
-                <output id="bill-people">3</output>
-                <button type="button" id="bill-more" aria-label="Add a person">+</button>
+        <div class="gap-workspace" id="spam-experiment" data-stage="intro">
+          <div class="gap-score">
+            <h3>Getting an answer</h3>
+            <p class="gap-number">95%</p>
+            <p>Of emails classified correctly.</p>
+          </div>
+          <div class="gap-reasoning light">
+            <h3>Understanding the problem</h3>
+            <div class="gap-stages" id="spam-stages" hidden>
+              <div class="gap-pane" id="spam-inbox">
+                <div class="gap-inbox-copy">
+                  <div id="spam-intro">
+                    <h4 id="spam-question" tabindex="-1">Would you trust an AI that's right 95% of the time?</h4>
+                    <p>It was tested on 100 emails to see if it could spot spam. Sounds reliable, doesn't it?</p>
+                  </div>
+                  <div id="spam-evidence" inert>
+                    <h4 class="gap-number" id="spam-result" tabindex="-1">0 out of 5.</h4>
+                    <p>The AI didn't catch a single spam email. It marked every email as safe.</p>
+                  </div>
+                </div>
+                <figure class="gap-inbox">
+                  <div class="gap-grid" id="spam-messages" role="img" aria-label="100 test emails"></div>
+                  <template id="spam-envelope">
+                    <svg viewBox="0 0 32 24" aria-hidden="true" focusable="false">
+                      <rect x="2" y="2.25" width="28" height="19.5" rx="2.75"/>
+                      <path d="m 5.5 6 10.5 7.5 L 26.5 6"/>
+                    </svg>
+                  </template>
+                  <figcaption id="spam-caption">100 test emails</figcaption>
+                </figure>
+                <button class="btn gap-action" type="button" id="spam-reveal">Let's find out <span aria-hidden="true">↓</span></button>
+                <button class="btn gap-action" type="button" id="spam-compare" hidden>Compare two AIs <span aria-hidden="true">→</span></button>
               </div>
-              <button type="button" class="text-button" id="bill-empty">Try an empty group <span aria-hidden="true">↗</span></button>
-            </fieldset>
+              <div class="gap-pane" id="spam-decision" inert>
+                <h4 id="spam-decision-title" tabindex="-1">Now, which AI would you choose?</h4>
+                <p>Both were tested on the same 100 emails.</p>
+                <div class="gap-models" role="group" aria-labelledby="spam-decision-title">
+                  <button type="button" class="gap-model" data-model="a" aria-pressed="false">
+                    <strong>AI A</strong><span class="gap-model-score">95% accuracy</span>
+                    <span>Catches 0 of 5 spam emails</span><span>Flags 0 genuine emails</span>
+                  </button>
+                  <button type="button" class="gap-model" data-model="b" aria-pressed="false">
+                    <strong>AI B</strong><span class="gap-model-score">94% accuracy</span>
+                    <span>Catches all 5 spam emails</span><span>Flags 6 genuine emails</span>
+                  </button>
+                </div>
+                <div class="gap-outcome" id="spam-outcome" inert>
+                  <div class="gap-feedback">
+                    <p id="spam-feedback"></p>
+                    <p>Which mistake matters more depends on your goal: letting spam through or risking a genuine email being missed.</p>
+                  </div>
+                  <p class="gap-takeaway">Getting an answer is easy. Knowing what to do with it is <em>capability.</em></p>
+                </div>
+                <button class="text-button" type="button" id="spam-replay">Replay experiment <span aria-hidden="true">↺</span></button>
+              </div>
+            </div>
+            <p class="sr-only" id="spam-live" role="status" aria-atomic="true"></p>
+            <details class="gap-explanation" open>
+              <summary>Read the explanation</summary>
+              <p>Of 100 emails, 95 were genuine and five were spam. AI A marked all 100 as safe. It got 95 right and missed every spam email. AI B caught all five spam emails but flagged six genuine emails, so it got 94 right. Which system you choose depends on which mistake you can afford to make.</p>
+            </details>
           </div>
-          <div class="bill-results">
-            <article class="bill-panel bill-original">
-              <h3>Getting an answer</h3>
-              <output class="bill-result" aria-live="off" id="bill-basic">₹300 per person</output>
-              <p id="bill-basic-detail">The total divided by the number of people.</p>
-            </article>
-            <article class="bill-panel bill-reasoning light">
-              <h3>Understanding the answer</h3>
-              <output class="bill-result" aria-live="off" id="bill-reasoned">₹300 per person</output>
-              <p id="bill-reasoned-detail">Both approaches give the same result for three people.</p>
-              <fieldset id="bill-choices" hidden>
-                <legend>What should the app do with an empty group?</legend>
-                <label><input type="radio" name="bill-rule" value="divide"> Continue dividing</label>
-                <label><input type="radio" name="bill-rule" value="guard"> Explain that the group is empty</label>
-                <label><input type="radio" name="bill-rule" value="zero"> Show ₹0 without explaining why</label>
-              </fieldset>
-            </article>
-          </div>
-          <details class="bill-code">
-            <summary>See the calculation</summary>
-            <pre><code id="bill-code">share = total / people</code></pre>
-          </details>
-          <p id="bill-live" class="sr-only" role="status"></p>
-          <noscript><p class="demo-note">With zero people, division has no valid result. An input check can explain the empty group before calculating a share. Enable JavaScript to try both approaches.</p></noscript>
         </div>
-        <p class="gap-conclusion">The original task was completed. The changed problem revealed what still needed to be understood. <span>That difference is what loopy is designed to help people practice.</span></p>
       </div>
     </section>
 
